@@ -1,0 +1,3320 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* JOHNSON'S BABY COLOUR PALETTE */
+:root {
+    --jb-teal: #83AEB3;
+    --jb-blue: #C9E5EB;
+    --jb-gold: #C6A35F;
+    --jb-gold-light: #FFDF9C;
+    --jb-pink: #ED9BC2;
+    --jb-pink-light: #F8DCE9;
+    --jb-white: #FFFFFF;
+    --jb-text: #165D70;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--jb-white);
+    color: var(--jb-text);
+}
+
+.johnsons-page {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* HERO SECTION */
+
+.jb-hero {
+    min-height: 100vh;
+    padding: 35px 7%;
+    background: var(--jb-blue);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--jb-text);
+}
+
+
+.jb-hero-top,
+.jb-hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.jb-hero-content {
+    max-width: 850px;
+    padding: 75px 0;
+}
+
+.jb-eyebrow {
+    color: var(--jb-teal);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.jb-hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(80px, 14vw, 180px);
+    line-height: 0.82;
+    letter-spacing: -8px;
+    color: var(--jb-text);
+}
+
+.jb-hero h1 span {
+    color: var(--jb-teal);
+}
+
+.jb-hero-description {
+    max-width: 470px;
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 35px 0;
+}
+
+.jb-hero-button {
+    display: inline-block;
+    padding: 17px 27px;
+    border-radius: 50px;
+    background: var(--jb-teal);
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.jb-hero-button:hover {
+    background: var(--jb-text);
+    transform: translateY(-3px);
+}
+
+.jb-hero-bottom {
+    border-top: 1px solid rgba(22, 93, 112, 0.25);
+    padding-top: 18px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .jb-hero {
+        padding: 25px 6%;
+    }
+
+    .jb-hero h1 {
+        letter-spacing: -4px;
+    }
+
+    .jb-hero-top,
+    .jb-hero-bottom {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+}
+
+/* MULTI-COLOUR HERO ACCENTS */
+
+.jb-hero {
+    position: relative;
+    background:
+        radial-gradient(circle at 88% 18%, #F4C2D1 0 11%, transparent 11.2%),
+        radial-gradient(circle at 78% 75%, #FFE5B5 0 13%, transparent 13.2%),
+        #C9E5EB;
+}
+
+.jb-hero-colour-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.jb-hero-colour-strip span {
+    padding: 12px 19px;
+    border-radius: 50px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #165D70;
+}
+
+.jb-colour-blue {
+    background: #83ADB2;
+}
+
+.jb-colour-yellow {
+    background: #FFFFFF;
+}
+
+.jb-colour-pink {
+    background: #F4C2D1;
+}
+
+.jb-hero h1 span {
+    color: #83ADB2;
+}
+
+@media (max-width: 600px) {
+    .jb-hero-colour-strip {
+        gap: 8px;
+    }
+
+    .jb-hero-colour-strip span {
+        padding: 10px 13px;
+        font-size: 9px;
+    }
+}
+
+/* JOHNSON'S BABY — REFINED HERO */
+
+.jb-hero {
+    background: #FFFFFF !important;
+    color: #165D70;
+    position: relative;
+    overflow: hidden;
+}
+
+.jb-hero h1 {
+    color: #165D70;
+}
+
+.jb-hero h1 span {
+    color: #F4AFC3;
+}
+
+.jb-eyebrow {
+    color: #165D70;
+}
+
+.jb-hero-button {
+    background: #165D70;
+    color: #ffffff;
+}
+
+.jb-hero-button:hover {
+    background: #F4AFC3;
+    color: #165D70;
+}
+
+/* Remove decorative circles */
+.jb-hero::before,
+.jb-hero::after {
+    display: none !important;
+}
+
+/* Remove the extra colour labels */
+.jb-hero-colour-strip {
+    display: none !important;
+}
+
+/* ABOUT THE BRAND */
+
+.jb-brand-section {
+    background: #FFFBEA !important;
+    color: #07516A;
+    padding: 110px 7%;
+}
+
+.jb-brand-heading {
+    max-width: 850px;
+    margin-bottom: 65px;
+}
+
+.jb-section-label {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.jb-brand-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(38px, 5vw, 68px);
+    line-height: 1.05;
+    font-weight: 800;
+}
+
+.jb-brand-heading h2 span {
+    color: #176176;
+}
+
+.jb-brand-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+}
+
+.jb-original-packaging {
+    background: #D1E7ED;
+    padding: 35px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.jb-original-packaging img {
+    width: 100%;
+    max-height: 520px;
+    object-fit: contain;
+    display: block;
+}
+
+.jb-image-caption {
+    display: block;
+    margin-top: 22px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.jb-brand-content h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.jb-brand-content > p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+    max-width: 560px;
+}
+
+.jb-brand-details {
+    margin-top: 40px;
+    border-top: 1px solid rgba(7, 81, 106, 0.25);
+}
+
+.jb-brand-details > div {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(7, 81, 106, 0.25);
+}
+
+.jb-brand-details span {
+    font-size: 12px;
+    color: #176176;
+    letter-spacing: 2px;
+}
+
+.jb-brand-details h4 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 19px;
+    margin: 7px 0;
+}
+
+.jb-brand-details p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media (max-width: 800px) {
+    .jb-brand-section {
+        padding: 75px 6%;
+    }
+
+    .jb-brand-layout {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+}
+.jb-brand-section {
+    background: #FFFBEA  !important;
+}
+.jb-brand-section {
+    background: #FFFBEA  !important;
+}
+html body .johnsons-page .jb-brand-section {
+    background-color: #FFFBEA  !important;
+    background-image: none !important;
+}
+
+/* ===================================
+   CONCEPT SECTION
+=================================== */
+
+.jb-concept-section {
+    position: relative;
+    overflow: hidden;
+    background: #FFF9F8;
+    padding: 65px 6% 100px;
+    color: #075D73;
+}
+
+.jb-concept-inner {
+    max-width: 1400px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* SECTION LABEL */
+
+.jb-concept-label {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #D1E7ED;
+    border-radius: 40px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+/* TWO-COLUMN LAYOUT */
+
+.jb-concept-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 45px;
+    align-items: start;
+}
+
+/* LEFT COLUMN */
+
+.jb-concept-title {
+    font-size: clamp(34px, 3.4vw, 49px);
+    line-height: 1.17;
+    font-weight: 800;
+    margin: 0 0 25px;
+    color: #075D73;
+}
+
+.jb-concept-title span {
+    display: inline-block;
+    color: #E98EAA;
+    background: #F9E0E8;
+    padding: 4px 12px;
+    border-radius: 30px;
+    margin-top: 5px;
+}
+
+.jb-concept-intro {
+    font-size: 17px;
+    line-height: 1.65;
+    max-width: 490px;
+    margin-bottom: 30px;
+}
+
+/* BENEFIT CARDS */
+
+.jb-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.jb-benefit {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 14px 18px;
+    border-radius: 55px;
+}
+
+.jb-benefit-blue {
+    background: #E2F0F5;
+}
+
+.jb-benefit-yellow {
+    background: #FFF0D4;
+}
+
+.jb-benefit-pink {
+    background: #FBE5EC;
+}
+
+.jb-benefit-icon {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #FFFFFF;
+    font-size: 34px;
+    color: #075D73;
+}
+
+.jb-benefit h3 {
+    font-size: 20px;
+    margin: 0 0 3px;
+    color: #075D73;
+}
+
+.jb-benefit p {
+    font-size: 14px;
+    line-height: 1.45;
+    margin: 0;
+}
+
+/* RIGHT COLUMN */
+
+.jb-concept-right {
+    min-width: 0;
+}
+
+/* TRANSFORMATION DIAGRAM */
+
+.jb-transformation {
+    background: #E2F0FF;
+    border-radius: 55px;
+    padding: 22px;
+    margin-bottom: 35px;
+}
+
+.jb-transformation img {
+    display: block;
+    width: 100%;
+    height: 165px;
+    object-fit: contain;
+}
+
+/* CRADLE PHOTOGRAPHS */
+
+.jb-cradle-images {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 15px;
+    align-items: stretch;
+}
+
+.jb-cradle-photo {
+    min-width: 0;
+    height: 330px;
+    overflow: hidden;
+    border-radius: 38px;
+    background: #D1E7ED;
+}
+
+.jb-cradle-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* BOTTOM WAVE */
+
+.jb-bottom-wave {
+    position: absolute;
+    bottom: -65px;
+    left: -5%;
+    width: 110%;
+    height: 120px;
+    background: #D1E7ED;
+    border-radius: 50% 50% 0 0;
+    z-index: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .jb-concept-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .jb-concept-intro {
+        max-width: 650px;
+    }
+
+    .jb-cradle-photo {
+        height: 300px;
+    }
+}
+
+@media (max-width: 600px) {
+    .jb-concept-section {
+        padding: 45px 6% 90px;
+    }
+
+    .jb-concept-title {
+        font-size: 34px;
+    }
+
+    .jb-concept-intro {
+        font-size: 15px;
+    }
+
+    .jb-benefit {
+        padding: 12px;
+    }
+
+    .jb-benefit-icon {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+    }
+
+    .jb-transformation {
+        padding: 12px;
+        border-radius: 30px;
+    }
+
+    .jb-transformation img {
+        height: 125px;
+    }
+
+    .jb-cradle-images {
+        grid-template-columns: 1fr;
+    }
+
+    .jb-cradle-photo {
+        height: 260px;
+    }
+}
+/* FIX CRADLE IMAGE ALIGNMENT */
+
+.jb-concept-layout {
+    align-items: center;
+}
+
+.jb-concept-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 30px;
+}
+
+.jb-cradle-images {
+    align-items: center;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 18px;
+}
+
+.jb-cradle-photo {
+    height: 330px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #D1E7ED;
+}
+
+/* Keep the full standing cradle visible */
+.jb-cradle-photo-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+}
+
+/* Keep the basket photograph nicely framed */
+.jb-cradle-photo-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+.jb-cradle-photo {
+    background: transparent !important;
+    border-radius: 0;
+    overflow: visible;
+}
+
+.jb-cradle-photo-small {
+    background: transparent !important;
+}
+
+.jb-cradle-photo-small img {
+    object-fit: contain;
+    padding: 0;
+}
+/* ALIGN CRADLE IMAGES AND DECORATION */
+
+.jb-cradle-images {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.jb-cradle-photo {
+    height: 330px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    background: transparent !important;
+}
+
+.jb-cradle-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.jb-concept-right {
+    width: 100%;
+    min-width: 0;
+}
+.jb-concept-title span {
+    display: inline-block;
+    font-size: 0.72em;
+    line-height: 1.2;
+    padding: 7px 14px;
+    margin-top: 10px;
+    border-radius: 25px;
+    white-space: nowrap;
+    background: #FFE5B8;
+    color: #E98EAA;
+}
+
+.jb-concept-title {
+    line-height: 1.25;
+}
+.jb-cradle-photo {
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+.jb-cradle-photo img {
+    border-radius: 28px;
+}
+.jb-cradle-images .jb-cradle-photo {
+    border-radius: 30px !important;
+    overflow: hidden !important;
+}
+
+.jb-cradle-images .jb-cradle-photo img {
+    border-radius: 30px !important;
+}
+.jb-cradle-images .jb-cradle-photo {
+    overflow: hidden !important;
+    border-radius: 28px !important;
+}
+
+.jb-cradle-images .jb-cradle-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 28px !important;
+    clip-path: inset(0 round 28px);
+}
+.jb-cradle-photo-small img {
+    transform: none;
+    object-position: center top;
+}
+
+/* UPDATED PLAYFUL HERO */
+
+.jb-hero {
+    position: relative;
+    min-height: 100vh;
+    padding: 35px 7% 25px;
+    background: #FFF8F8;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.jb-hero-top {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.jb-back-link {
+    color: #165D70;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0;
+}
+
+/* =================================
+   JOHNSON'S BABY — HERO
+================================= */
+
+.jb-hero {
+    position: relative;
+    min-height: 790px;
+    padding: 35px 7% 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    isolation: isolate;
+    background: #FFF7F8;
+    color: #165D70;
+}
+
+/* Top navigation */
+
+.jb-hero-top,
+.jb-hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 3;
+}
+
+.jb-hero-top {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.jb-back-link {
+    color: #165D70;
+    text-decoration: none;
+    font-size: 15px;
+    letter-spacing: 0;
+}
+
+/* Main two-column layout */
+
+.jb-hero-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+    flex: 1;
+    position: relative;
+    z-index: 2;
+}
+
+/* Left text */
+
+.jb-hero-content {
+    max-width: 620px;
+    padding: 45px 0;
+    text-align: left;
+}
+
+.jb-eyebrow {
+    color: #165D70;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+}
+
+.jb-hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(75px, 8vw, 130px);
+    line-height: .92;
+    letter-spacing: -6px;
+    margin: 0;
+    color: #165D70;
+}
+
+.jb-hero h1 span {
+    color: #ED91AE;
+}
+
+.jb-hero-description {
+    max-width: 540px;
+    font-size: 19px;
+    line-height: 1.8;
+    margin: 35px 0;
+}
+
+.jb-hero-button {
+    display: inline-block;
+    padding: 18px 30px;
+    border-radius: 50px;
+    background: #176477;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Right baby illustration */
+
+.jb-hero-art {
+    position: relative;
+    width: 100%;
+    max-width: 590px;
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.jb-hero-art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 490px;
+    overflow: visible;
+}
+
+.jb-spark {
+    position: absolute;
+    color: #F6C83D;
+    font-size: 55px;
+    line-height: 1;
+}
+
+.jb-spark-one {
+    top: 3%;
+    left: 4%;
+}
+
+.jb-spark-two {
+    top: 12%;
+    right: 2%;
+}
+
+.jb-heart-detail {
+    position: absolute;
+    right: -3%;
+    top: 35%;
+    color: #ED91AE;
+    font-size: 55px;
+}
+
+/* Bottom information */
+
+.jb-hero-bottom {
+    border-top: 1px solid #D1E7ED;
+    padding-top: 18px;
+    color: #165D70;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Pastel decorations */
+
+.jb-hero::before {
+    content: "";
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    left: -35px;
+    top: 24%;
+    border-radius: 50%;
+    background: #BDE9F5;
+    box-shadow:
+        0 165px 0 #FFE5B8,
+        0 330px 0 #F9C3D0;
+    z-index: 0;
+}
+
+.jb-hero::after {
+    content: "";
+    position: absolute;
+    left: -5%;
+    bottom: -105px;
+    width: 110%;
+    height: 210px;
+    background: #D1E7ED;
+    border-radius: 50% 50% 0 0 / 50% 50% 0 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Mobile */
+
+@media (max-width: 750px) {
+    .jb-hero {
+        min-height: auto;
+        padding: 25px 6% 30px;
+    }
+
+    .jb-hero-main {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .jb-hero-content {
+        padding: 65px 0 20px;
+    }
+
+    .jb-hero h1 {
+        font-size: clamp(65px, 15vw, 95px);
+        letter-spacing: -4px;
+    }
+
+    .jb-hero-art {
+        max-width: 420px;
+    }
+
+    .jb-hero-top,
+    .jb-hero-bottom {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .jb-hero-description {
+        font-size: 16px;
+    }
+}
+.jb-hero-illustration {
+    position: absolute;
+    width: 43%;
+    max-width: 600px;
+    height: auto;
+    object-fit: contain;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .jb-hero-illustration {
+        position: relative;
+        display: block;
+        width: 80%;
+        max-width: 380px;
+        right: auto;
+        top: auto;
+        transform: none;
+        margin: 30px auto 0;
+    }
+}
+.jb-hero > svg,
+.jb-hero .jb-hero-art,
+.jb-hero .jb-baby-illustration {
+    display: none !important;
+}
+/* =================================
+   JOHNSON'S BABY - BRAND SECTION
+================================= */
+
+.jb-brand-section {
+    background: #FFF5F7 !important;
+    padding: 85px 7%;
+    color: #07516A;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Section heading */
+
+.jb-brand-heading {
+    max-width: 900px;
+    margin-bottom: 55px;
+}
+
+.jb-brand-heading .jb-section-label {
+    color: #078F91;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.jb-brand-heading h2 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.12;
+    color: #07516A;
+    margin-top: 22px;
+    max-width: 850px;
+}
+
+.jb-brand-heading h2 span {
+    color: #ED8EAD;
+}
+
+/* Main two-column layout */
+
+.jb-brand-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 65px;
+    align-items: center;
+}
+
+/* Three product images */
+
+.jb-original-images {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    width: 100%;
+}
+
+.jb-original-images img {
+    display: block;
+    width: 100%;
+    max-width: 370px;
+    height: 165px;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Right-side brand information */
+
+.jb-brand-content {
+    width: 100%;
+}
+
+.jb-brand-content h3 {
+    color: #07516A;
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.jb-brand-content > p {
+    color: #165D70;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+/* USP, promise and audience */
+
+.jb-brand-details {
+    margin-top: 30px;
+}
+
+.jb-brand-details > div {
+    padding: 19px 0;
+    border-top: 1px solid #F2C8D5;
+}
+
+.jb-brand-details > div > span {
+    display: block;
+    color: #078F91;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.jb-brand-details h4 {
+    color: #07516A;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.jb-brand-details p {
+    color: #165D70;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Mobile layout */
+
+@media (max-width: 800px) {
+    .jb-brand-section {
+        padding: 65px 7%;
+    }
+
+    .jb-brand-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .jb-original-images img {
+        max-width: 340px;
+        height: 150px;
+    }
+
+    .jb-brand-heading h2 {
+        font-size: 38px;
+    }
+}
+/* BRAND SECTION - FINAL LAYOUT FIX */
+
+.jb-brand-section {
+    background: #FFF5F7 !important;
+    padding: 75px 7% !important;
+}
+
+.jb-brand-heading {
+    margin-bottom: 40px !important;
+}
+
+.jb-brand-heading h2 {
+    max-width: 850px;
+    font-size: clamp(38px, 4.5vw, 58px) !important;
+}
+
+/* Give the product images more space */
+
+.jb-brand-layout {
+    grid-template-columns: 0.9fr 1.1fr !important;
+    gap: 55px !important;
+    align-items: center !important;
+}
+
+.jb-original-images {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+.jb-original-images img {
+    width: 100% !important;
+    max-width: 460px !important;
+    height: 195px !important;
+    object-fit: contain !important;
+    padding: 5px !important;
+}
+
+/* Balance the text */
+
+.jb-brand-content h3 {
+    font-size: 28px !important;
+}
+
+.jb-brand-details > div {
+    padding: 15px 0 !important;
+}
+
+@media (max-width: 800px) {
+    .jb-brand-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .jb-original-images img {
+        max-width: 380px !important;
+    }
+}
+/* =================================
+   JOHNSON'S BABY - BRAND SECTION
+   ================================= */
+
+.jb-brand-section {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #FFF8FA, #FCEAF1) !important;
+    padding: 75px 7% 90px !important;
+    color: #07566D;
+}
+
+/* Soft decorative waves */
+
+.jb-brand-section::before,
+.jb-brand-section::after {
+    content: "";
+    position: absolute;
+    left: -5%;
+    width: 110%;
+    height: 75px;
+    background: #F9DCE8;
+    opacity: 0.65;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.jb-brand-section::before {
+    top: -48px;
+}
+
+.jb-brand-section::after {
+    bottom: -52px;
+}
+
+/* Heading */
+
+.jb-brand-heading {
+    position: relative;
+    z-index: 1;
+    width: 48%;
+    margin-bottom: 35px !important;
+}
+
+.jb-section-label {
+    color: #10A99F !important;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.jb-brand-heading h2 {
+    font-size: clamp(38px, 4vw, 58px) !important;
+    line-height: 1.05 !important;
+    color: #07566D !important;
+    max-width: 700px;
+}
+
+.jb-brand-heading h2 span {
+    color: #EF8EAD !important;
+}
+
+/* Main two-column layout */
+
+.jb-brand-layout {
+    position: relative;
+    z-index: 1;
+    display: grid !important;
+    grid-template-columns: 0.85fr 1.15fr !important;
+    gap: 55px !important;
+    align-items: center !important;
+}
+
+/* Product images */
+
+.jb-original-images {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center;
+    gap: 15px !important;
+    padding-right: 35px;
+    border-right: 2px solid #F4B5CA;
+}
+
+.jb-original-images img {
+    display: block;
+    width: 100% !important;
+    max-width: 520px !important;
+    height: 190px !important;
+    object-fit: contain !important;
+    transform: scale(1.12);
+}
+
+/* Right-side content */
+
+.jb-brand-content {
+    padding: 10px 0;
+}
+
+.jb-brand-content h3 {
+    color: #07566D !important;
+    font-size: 34px !important;
+    margin-bottom: 15px;
+}
+
+.jb-brand-content > p {
+    color: #174E68;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+/* USP, Brand Promise, Target Audience */
+
+.jb-brand-details {
+    margin-top: 28px;
+}
+
+.jb-brand-details > div {
+    position: relative;
+    min-height: 105px;
+    padding: 18px 15px 18px 105px !important;
+    border-bottom: 1px solid #F4B5CA;
+}
+
+.jb-brand-details > div::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #FFE8B9;
+    color: #EF719B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    font-weight: 600;
+}
+
+.jb-brand-details > div:nth-child(2)::before {
+    content: "♡";
+    background: #F9DCE8;
+}
+
+.jb-brand-details > div:nth-child(3)::before {
+    content: "♧";
+    background: #FFE8B9;
+}
+
+.jb-brand-details > div span {
+    color: #10A99F;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.jb-brand-details > div h4 {
+    color: #07566D;
+    font-size: 23px;
+    margin: 3px 0;
+}
+
+.jb-brand-details > div p {
+    color: #174E68;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Mobile layout */
+
+@media (max-width: 800px) {
+    .jb-brand-heading {
+        width: 100%;
+    }
+
+    .jb-brand-layout {
+        grid-template-columns: 1fr !important;
+        gap: 35px !important;
+    }
+
+    .jb-original-images {
+        border-right: none;
+        border-bottom: 2px solid #F4B5CA;
+        padding: 0 0 25px;
+    }
+
+    .jb-original-images img {
+        max-width: 420px !important;
+    }
+}
+/* BRAND SECTION — REFERENCE STYLE */
+
+.jb-brand-section {
+    background: linear-gradient(120deg, #FFF8FA, #FCEAF1) !important;
+    position: relative;
+    overflow: hidden;
+    padding: 65px 7% 85px !important;
+}
+
+/* Decorative pink waves */
+.jb-brand-section::before {
+    content: "";
+    position: absolute;
+    top: -85px;
+    left: -5%;
+    width: 110%;
+    height: 135px;
+    background: #F9DCE8;
+    border-radius: 0 0 50% 50%;
+    opacity: 0.65;
+}
+
+.jb-brand-section::after {
+    content: "";
+    position: absolute;
+    bottom: -85px;
+    left: -5%;
+    width: 110%;
+    height: 135px;
+    background: #F9DCE8;
+    border-radius: 50% 50% 0 0;
+    opacity: 0.65;
+}
+
+/* Keep content above decorations */
+.jb-brand-section > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Heading */
+.jb-brand-heading {
+    width: 48% !important;
+    margin-bottom: 25px !important;
+}
+
+.jb-brand-heading h2 {
+    font-size: 52px !important;
+    line-height: 1.08 !important;
+    max-width: 720px;
+    color: #07566D !important;
+}
+
+.jb-brand-heading h2 span {
+    color: #EF8EAD !important;
+}
+
+/* Two-column composition */
+.jb-brand-layout {
+    display: grid !important;
+    grid-template-columns: 0.85fr 1.15fr !important;
+    gap: 65px !important;
+    align-items: center !important;
+}
+
+/* Product images */
+.jb-original-images {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center;
+    align-items: center;
+    gap: 5px !important;
+    padding-right: 45px;
+    border-right: 2px solid #F4B5CA;
+}
+
+.jb-original-images img {
+    width: 100% !important;
+    max-width: 540px !important;
+    height: 220px !important;
+    object-fit: contain !important;
+    transform: scale(1.2);
+}
+
+/* About content */
+.jb-brand-content h3 {
+    font-size: 36px !important;
+    color: #07566D !important;
+}
+
+.jb-brand-content > p {
+    font-size: 17px !important;
+    line-height: 1.8 !important;
+    color: #174E68 !important;
+}
+
+/* Detail rows */
+.jb-brand-details > div {
+    display: grid;
+    grid-template-columns: 75px 1fr;
+    column-gap: 25px;
+    align-items: center;
+    padding: 20px 0 !important;
+    border-bottom: 1px solid #F4B5CA;
+}
+
+.jb-brand-details > div::before {
+    grid-row: 1 / span 3;
+    position: static !important;
+    transform: none !important;
+    width: 75px;
+    height: 75px;
+    font-size: 36px;
+}
+
+.jb-brand-details > div span,
+.jb-brand-details > div h4,
+.jb-brand-details > div p {
+    grid-column: 2;
+}
+
+.jb-brand-details > div h4 {
+    font-size: 24px !important;
+    margin: 2px 0 !important;
+}
+
+.jb-brand-details > div p {
+    font-size: 16px !important;
+    line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+    .jb-brand-heading {
+        width: 100% !important;
+    }
+
+    .jb-brand-layout {
+        grid-template-columns: 1fr !important;
+        gap: 35px !important;
+    }
+
+    .jb-original-images {
+        border-right: none;
+        border-bottom: 2px solid #F4B5CA;
+        padding: 0 0 25px;
+    }
+}
+/* FORCE THE BRAND SECTION BACKGROUND */
+html body .jb-brand-section {
+    background: #FFF3F7 !important;
+    background-image: linear-gradient(120deg, #FFF8FA, #FCEAF1) !important;
+}
+
+html body .jb-brand-section::before {
+    display: block !important;
+}
+
+html body .jb-brand-section::after {
+    display: block !important;
+}
+.jb-moodboard-section {
+    position: relative;
+    display: grid;
+    grid-template-columns: 34% 66%;
+    align-items: center;
+    gap: 40px;
+    padding: 100px 6%;
+    background: #FFFDF8;
+    overflow: hidden;
+}
+
+.jb-moodboard-info {
+    padding-right: 35px;
+    border-right: 2px solid #F9C3D0;
+}
+
+.jb-moodboard-info h2 {
+    color: #17647A;
+    font-size: clamp(42px, 5vw, 70px);
+    margin: 25px 0 18px;
+}
+
+.jb-pink-line {
+    width: 150px;
+    height: 6px;
+    border-radius: 10px;
+    background: #F9C3D0;
+    margin-bottom: 28px;
+}
+
+.jb-moodboard-info p {
+    color: #17647A;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+.jb-palette {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.jb-swatch {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 18px;
+    border-radius: 40px;
+    color: #17647A;
+    font-weight: 600;
+}
+
+.jb-swatch span {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 4px solid white;
+}
+
+.jb-swatch-blue { background: #D1E7ED; }
+.jb-swatch-blue span { background: #D1E7ED; }
+
+.jb-swatch-yellow { background: #FFE5B8; }
+.jb-swatch-yellow span { background: #FFE5B8; }
+
+.jb-swatch-pink { background: #F9C3D0; }
+.jb-swatch-pink span { background: #F9C3D0; }
+
+.jb-moodboard-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 28px;
+}
+
+@media (max-width: 800px) {
+    .jb-moodboard-section {
+        grid-template-columns: 1fr;
+        padding: 65px 7%;
+    }
+
+    .jb-moodboard-info {
+        border-right: none;
+        border-bottom: 2px solid #F9C3D0;
+        padding: 0 0 30px;
+    }
+}
+
+/* MOODBOARD SECTION */
+
+.jb-moodboard-section {
+    display: grid;
+    grid-template-columns: 34% 66%;
+    align-items: center;
+    gap: 40px;
+    padding: 100px 6%;
+    background: #FFFDF8;
+    overflow: hidden;
+}
+
+.jb-moodboard-info {
+    padding-right: 35px;
+    border-right: 2px solid #F9C3D0;
+}
+
+.jb-moodboard-info h2 {
+    color: #17647A;
+    font-size: clamp(42px, 5vw, 70px);
+    margin: 25px 0 18px;
+}
+
+.jb-pink-line {
+    width: 150px;
+    height: 6px;
+    border-radius: 10px;
+    background: #F9C3D0;
+    margin-bottom: 28px;
+}
+
+.jb-moodboard-info p {
+    color: #17647A;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.jb-moodboard-lamb {
+    width: 100%;
+}
+
+.jb-moodboard-lamb img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 24px;
+}
+
+.jb-moodboard-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 28px;
+}
+
+@media (max-width: 800px) {
+    .jb-moodboard-section {
+        grid-template-columns: 1fr;
+        padding: 65px 7%;
+    }
+
+    .jb-moodboard-info {
+        border-right: none;
+        border-bottom: 2px solid #F9C3D0;
+        padding: 0 0 30px;
+    }
+}
+.jb-palette {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+.palette-swatch {
+    padding: 22px;
+    border-radius: 40px;
+    text-align: center;
+    color: #165D70;
+    font-weight: 600;
+}
+
+.palette-swatch:nth-child(1) {
+    background: #D1E7ED;
+}
+
+.palette-swatch:nth-child(2) {
+    background: #FFE5B8;
+}
+
+.palette-swatch:nth-child(3) {
+    background: #F9C3D0;
+}
+
+/* ILLUSTRATION PROCESS */
+
+.jb-illustration-section {
+    background: #FFFCF8;
+    padding: 90px 5%;
+    color: #17677D;
+}
+
+.jb-illustration-heading {
+    margin-bottom: 30px;
+}
+
+.jb-illustration-heading .jb-section-label {
+    color: #F28EAA;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.jb-illustration-heading h2 {
+    font-size: clamp(38px, 5vw, 76px);
+    color: #17677D;
+    margin: 15px 0;
+}
+
+.jb-heading-line {
+    width: 180px;
+    height: 7px;
+    border-radius: 20px;
+    background: #F9C3D0;
+}
+
+.jb-process-grid {
+    background: #FFFDF4;
+    border-radius: 36px;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+}
+
+.jb-process-card {
+    min-width: 0;
+    padding: 10px 22px;
+}
+
+.jb-process-card:not(:last-child) {
+    border-right: 1px solid #17677D;
+}
+
+.jb-process-top {
+    min-height: 290px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #17677D;
+}
+
+.jb-process-top img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+}
+
+.jb-process-top img:first-child {
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.jb-process-bottom {
+    min-height: 300px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+}
+
+.jb-colour-swatches {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.jb-colour-swatches span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    border-radius: 30px;
+    color: #17677D;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.jb-process-bottom > img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+}
+
+@media (max-width: 900px) {
+    .jb-process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .jb-process-card {
+        padding: 25px 10px;
+    }
+
+    .jb-process-card:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid #17677D;
+    }
+}
+
+@media (max-width: 500px) {
+    .jb-process-top {
+        min-height: 220px;
+    }
+
+    .jb-process-top img {
+        height: 170px;
+    }
+
+    .jb-process-bottom {
+        min-height: 230px;
+    }
+
+    .jb-process-bottom > img {
+        height: 220px;
+    }
+}
+/* CONCEPT SECTION BACKGROUND */
+.jb-concept-section {
+    background: #FFFCF8 !important;
+}
+
+/* REMOVE BLUE PILL HEADER */
+.jb-concept-label {
+    display: block !important;
+    background: transparent !important;
+    color: #009E9A !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: 3px !important;
+    text-transform: uppercase;
+    margin-bottom: 45px !important;
+}
+.jb-brand-section {
+    background: #FFFCF8 !important;
+}
+/* PRIMARY PACKAGING SECTION */
+
+.jb-packaging-section {
+    background: #FFFCF8;
+    padding: 90px 6%;
+}
+
+.jb-packaging-inner {
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.jb-packaging-label {
+    color: #009E9A;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 32px;
+}
+
+.jb-packaging-title {
+    color: #17677B;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 700;
+    line-height: 1.12;
+    margin: 0;
+}
+
+.jb-packaging-underline {
+    width: 220px;
+    height: 7px;
+    background: #F9C3D0;
+    border-radius: 10px;
+    margin: 24px 0 40px;
+}
+
+.jb-packaging-board {
+    background: #FFFDF0;
+    padding: 35px;
+    border-radius: 32px;
+    overflow: hidden;
+}
+
+.jb-packaging-board img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .jb-packaging-section {
+        padding: 60px 5%;
+    }
+
+    .jb-packaging-board {
+        padding: 12px;
+        border-radius: 18px;
+    }
+}
+/* MAKE PRIMARY PACKAGING SECTION MORE COMPACT */
+
+.jb-packaging-section {
+    padding: 55px 6%;
+}
+
+.jb-packaging-label {
+    margin-bottom: 20px;
+}
+
+.jb-packaging-title {
+    font-size: clamp(36px, 4vw, 54px);
+}
+
+.jb-packaging-underline {
+    width: 160px;
+    margin: 18px 0 28px;
+}
+
+.jb-packaging-gallery {
+    gap: 18px;
+    padding: 20px;
+}
+
+.jb-packaging-gallery img {
+    max-height: 300px;
+}
+.jb-packaging-gallery img {
+    width: 85%;
+    max-height: 100px;
+    height: auto;
+    object-fit: contain;
+    justify-self: center;
+}
+/* =================================
+   SCRIBBLES SECTION
+================================= */
+
+.jb-scribbles-section {
+    background: #FFFCF8;
+    padding: 90px 7%;
+    color: #165D70;
+}
+
+.jb-scribbles-inner {
+    max-width: 1450px;
+    margin: 0 auto;
+}
+
+/* Section label */
+
+.jb-scribbles-label {
+    display: block;
+    color: #00A6A6;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+/* Main heading */
+
+.jb-scribbles-title {
+    font-size: clamp(42px, 5vw, 68px);
+    color: #17677C;
+    margin: 0;
+    font-weight: 800;
+}
+
+/* Pink underline */
+
+.jb-scribbles-underline {
+    width: 270px;
+    height: 12px;
+    border-radius: 20px;
+    background: #F9C3D0;
+    margin: 22px 0 18px;
+}
+
+/* Description */
+
+.jb-scribbles-description {
+    max-width: 950px;
+    color: #165D70;
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 0 0 32px;
+}
+
+/* Collage image container */
+
+.jb-scribbles-gallery {
+    background: #FFFBEA;
+    border-radius: 38px;
+    padding: 28px;
+    width: 100%;
+}
+
+.jb-scribbles-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 22px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 750px) {
+
+    .jb-scribbles-section {
+        padding: 60px 5%;
+    }
+
+    .jb-scribbles-gallery {
+        padding: 14px;
+        border-radius: 24px;
+    }
+
+    .jb-scribbles-gallery img {
+        border-radius: 16px;
+    }
+
+    .jb-scribbles-description {
+        font-size: 16px;
+    }
+}
+/* CONSISTENT ROUNDED EDGES FOR ALL SECTIONS */
+
+.johnsons-page > section {
+    border-radius: 40px;
+    overflow: hidden;
+}
+/* =================================
+   PRIMARY PACKAGING MOCKUPS
+================================= */
+
+.jb-mockups-section {
+    background: #FFFBEA;
+    padding: 90px 7%;
+    border-radius: 40px;
+    overflow: hidden;
+    color: #165D70;
+}
+
+.jb-mockups-inner {
+    max-width: 1450px;
+    margin: 0 auto;
+}
+
+.jb-mockups-label {
+    display: block;
+    color: #00A6A6;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.jb-mockups-title {
+    font-size: clamp(38px, 5vw, 64px);
+    line-height: 1.15;
+    color: #17677C;
+    font-weight: 800;
+    margin: 0;
+}
+
+.jb-mockups-underline {
+    width: 270px;
+    height: 12px;
+    background: #F9C3D0;
+    border-radius: 20px;
+    margin: 22px 0;
+}
+
+.jb-mockups-description {
+    max-width: 850px;
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 0 0 38px;
+    color: #165D70;
+}
+
+/* THREE VARIANT CARDS */
+
+.jb-mockups-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.jb-mockup-card {
+    border-radius: 32px;
+    padding: 24px;
+    overflow: hidden;
+}
+
+.jb-mockup-blue {
+    background: #D1E7ED;
+}
+
+.jb-mockup-yellow {
+    background: #FFE5B8;
+}
+
+.jb-mockup-pink {
+    background: #F9C3D0;
+    grid-column: 1 / -1;
+    width: 65%;
+    justify-self: center;
+}
+
+.jb-mockup-name {
+    display: block;
+    color: #165D70;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.jb-mockup-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 18px;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+    .jb-mockups-section {
+        padding: 60px 5%;
+    }
+
+    .jb-mockups-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .jb-mockup-pink {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .jb-mockup-card {
+        padding: 16px;
+    }
+
+    .jb-mockups-description {
+        font-size: 16px;
+    }
+}
+/* REDUCE PRIMARY MOCKUPS SECTION SIZE */
+
+.jb-mockups-section {
+    padding: 55px 7%;
+}
+
+.jb-mockups-title {
+    font-size: clamp(34px, 4vw, 52px);
+}
+
+.jb-mockups-underline {
+    width: 200px;
+    height: 9px;
+    margin: 16px 0;
+}
+
+.jb-mockups-description {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.jb-mockups-grid {
+    gap: 18px;
+}
+
+.jb-mockup-card {
+    padding: 18px;
+    border-radius: 26px;
+}
+
+.jb-mockup-card img {
+    border-radius: 14px;
+}
+.jb-mockup-pink {
+    width: 65%;
+    padding: 14px;
+    justify-self: center;
+}
+
+.jb-mockup-pink img {
+    width: 100%;
+    height: auto;
+}
+/* Make all three mockup cards consistent */
+
+.jb-mockups-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.jb-mockup-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Centre the pink card and match the top card width */
+.jb-mockup-pink {
+    grid-column: 1 / -1;
+    width: calc((100% - 24px) / 2) !important;
+    justify-self: center;
+    box-sizing: border-box;
+}
+
+.jb-mockup-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 700px) {
+    .jb-mockups-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .jb-mockup-pink {
+        grid-column: auto;
+        width: 100% !important;
+    }
+}
+/* Reduce the size of all three packaging cards */
+
+.jb-mockup-card {
+    padding: 14px !important;
+    border-radius: 26px;
+}
+
+.jb-mockup-card img {
+    width: 88%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+/* Keep all three cards equally sized */
+.jb-mockup-blue,
+.jb-mockup-yellow,
+.jb-mockup-pink {
+    box-sizing: border-box;
+}
+/* CONSISTENT BACKGROUND ACROSS ALL SECTIONS */
+
+.johnsons-page,
+.johnsons-page section {
+    background-color: #FFFBEA !important;
+}
+/* Apply the same background to the concept section */
+.jb-concept-section,
+.jb-concept-inner {
+    background: #FFFBEA !important;
+}
+/* Force consistent background on the brand section */
+.jb-brand-section {
+    background: #FFFBEA !important;
+    background-color: #FFFBEA !important;
+}
+
+.jb-brand-section .jb-brand-layout,
+.jb-brand-section .jb-brand-content {
+    background: transparent !important;
+}
+/* FIX CONCEPT SECTION BACKGROUND */
+.jb-concept-section,
+.jb-concept-inner {
+    background: #FFFBEA !important;
+    background-color: #FFFBEA !important;
+}
+
+/* =====================================
+   SECONDARY PACKAGING SECTION
+===================================== */
+
+.jb-secondary-section {
+    background: #FFFBEA;
+    padding: 90px 6%;
+    color: #07516A;
+    overflow: hidden;
+}
+
+.jb-secondary-inner {
+    max-width: 1500px;
+    margin: auto;
+}
+
+.jb-secondary-label {
+    display: block;
+    color: #00A6A6;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+
+.jb-secondary-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.65fr;
+    gap: 40px;
+    align-items: stretch;
+}
+
+/* LEFT CONTENT */
+
+.jb-secondary-left {
+    border-right: 1px solid #F4AFC3;
+    padding-right: 35px;
+}
+
+.jb-secondary-left h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(38px, 4vw, 60px);
+    line-height: 1.08;
+    font-weight: 800;
+    margin: 35px 0 22px;
+    color: #07516A;
+}
+
+.jb-secondary-underline {
+    width: 175px;
+    height: 7px;
+    border-radius: 20px;
+    background: #F9C3D0;
+    margin-bottom: 30px;
+}
+
+.jb-secondary-left > p {
+    font-size: 18px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.jb-secondary-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.jb-secondary-benefit {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 22px;
+    border-radius: 50px;
+    min-height: 75px;
+}
+
+.jb-secondary-benefit span {
+    font-size: 27px;
+    width: 35px;
+    text-align: center;
+}
+
+.jb-secondary-benefit strong {
+    font-size: 15px;
+}
+
+.jb-secondary-blue {
+    background: #D1E7ED;
+}
+
+.jb-secondary-yellow {
+    background: #FFE5B8;
+}
+
+.jb-secondary-pink {
+    background: #F9C3D0;
+}
+
+/* RIGHT SIDE IMAGES */
+
+.jb-secondary-right {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    min-width: 0;
+}
+
+.jb-secondary-dielines {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 18px;
+}
+
+.jb-secondary-image {
+    border-radius: 30px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 240px;
+}
+
+.jb-dieline-blue {
+    background: #D1E7ED;
+}
+
+.jb-dieline-yellow {
+    background: #FFE5B8;
+}
+
+.jb-secondary-image img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+}
+
+.jb-secondary-image span {
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+/* FINAL CRADLE PRESENTATION */
+
+.jb-secondary-final {
+    background: #F9C3D0;
+    border-radius: 30px;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+}
+
+.jb-secondary-strips {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.jb-secondary-strips img {
+    width: 100%;
+    height: 65px;
+    object-fit: contain;
+    background: #FFFBEA;
+    border-radius: 15px;
+}
+
+.jb-secondary-cradle {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .jb-secondary-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .jb-secondary-left {
+        border-right: none;
+        border-bottom: 1px solid #F4AFC3;
+        padding-right: 0;
+        padding-bottom: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .jb-secondary-section {
+        padding: 65px 5%;
+    }
+
+    .jb-secondary-dielines {
+        grid-template-columns: 1fr;
+    }
+
+    .jb-secondary-final {
+        grid-template-columns: 1fr;
+    }
+
+    .jb-secondary-cradle {
+        height: 220px;
+    }
+}
+
+/* =====================================
+   PRODUCT PHOTOS
+===================================== */
+
+.jb-product-photos {
+    background: #FFFBEA;
+    padding: 90px 6%;
+    color: #07516A;
+    overflow: hidden;
+}
+
+.jb-product-photos-inner {
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.jb-product-label {
+    display: block;
+    color: #00A6A6;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 28px;
+}
+
+.jb-product-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.1;
+    font-weight: 800;
+    color: #07516A;
+    margin: 0 0 15px;
+}
+
+.jb-product-underline {
+    width: 210px;
+    height: 7px;
+    border-radius: 20px;
+    background: #F9C3D0;
+    margin-bottom: 18px;
+}
+
+.jb-product-description {
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 0 0 40px;
+    max-width: 900px;
+}
+
+.jb-product-gallery {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    gap: 22px;
+    align-items: stretch;
+}
+
+.jb-product-main-image,
+.jb-product-side-images > div {
+    overflow: hidden;
+    border-radius: 30px;
+    min-width: 0;
+}
+
+.jb-product-main-image {
+    min-height: 480px;
+}
+
+.jb-product-main-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+    display: block;
+    object-fit: cover;
+}
+
+.jb-product-side-images {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 22px;
+    min-height: 480px;
+}
+
+.jb-product-side-images img {
+    width: 100%;
+    height: 100%;
+    min-height: 229px;
+    display: block;
+    object-fit: cover;
+}
+
+/* FEATURE LABELS */
+
+.jb-product-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 55px auto 0;
+    max-width: 1250px;
+}
+
+.jb-product-feature {
+    min-height: 75px;
+    padding: 15px 22px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    color: #07516A;
+    text-align: center;
+}
+
+.jb-product-feature span {
+    font-size: 30px;
+}
+
+.jb-product-feature strong {
+    font-size: 15px;
+}
+
+.jb-feature-blue {
+    background: #D1E7ED;
+}
+
+.jb-feature-yellow {
+    background: #FFE5B8;
+}
+
+.jb-feature-pink {
+    background: #F9C3D0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .jb-product-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .jb-product-main-image,
+    .jb-product-main-image img {
+        min-height: 350px;
+    }
+
+    .jb-product-side-images {
+        min-height: 380px;
+    }
+
+    .jb-product-features {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
+
+@media (max-width: 500px) {
+    .jb-product-photos {
+        padding: 65px 5%;
+    }
+
+    .jb-product-side-images {
+        grid-template-rows: auto auto;
+    }
+
+    .jb-product-side-images > div {
+        height: 220px;
+    }
+
+    .jb-product-side-images img {
+        min-height: 220px;
+    }
+}
+
+/* =====================================
+   PRODUCT PHOTOS - CLEAN REFERENCE DESIGN
+   NO DECORATIVE BUBBLES
+===================================== */
+
+.jb-product-photos {
+    background: #FFFBEA;
+    padding: 65px 5%;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Remove decorative corner bubbles */
+.jb-product-photos::before,
+.jb-product-photos::after {
+    display: none !important;
+    content: none !important;
+}
+
+.jb-product-photos-inner {
+    max-width: 1350px;
+    margin: 0 auto;
+}
+
+/* HEADING */
+
+.jb-product-label {
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.jb-product-title {
+    font-size: clamp(38px, 4.5vw, 62px);
+    margin-bottom: 10px;
+}
+
+.jb-product-underline {
+    width: 225px;
+    height: 7px;
+    margin-bottom: 12px;
+}
+
+.jb-product-description {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 1100px;
+    margin-bottom: 35px;
+}
+
+/* IMAGE GALLERY */
+
+.jb-product-gallery {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    gap: 20px;
+    max-width: 1250px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+.jb-product-main-image {
+    height: 470px;
+    min-height: 0;
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+.jb-product-main-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: block;
+    object-fit: cover;
+}
+
+.jb-product-side-images {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+    height: 470px;
+    min-height: 0;
+}
+
+.jb-product-side-images > div {
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 28px;
+}
+
+.jb-product-side-images img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: block;
+    object-fit: cover;
+}
+
+/* FEATURE LABELS */
+
+.jb-product-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1150px;
+    margin: 45px auto 0;
+}
+
+.jb-product-feature {
+    min-height: 68px;
+    padding: 12px 18px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.jb-product-feature span {
+    font-size: 30px;
+}
+
+.jb-product-feature strong {
+    font-size: 15px;
+}
+
+.jb-feature-blue {
+    background: #D1EAF2;
+}
+
+.jb-feature-yellow {
+    background: #FFE7B8;
+}
+
+.jb-feature-pink {
+    background: #F9C3D8;
+}
+
+/* TABLET */
+
+@media (max-width: 800px) {
+    .jb-product-gallery {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    .jb-product-main-image {
+        height: 350px;
+    }
+
+    .jb-product-side-images {
+        height: 350px;
+        gap: 14px;
+    }
+
+    .jb-product-features {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 30px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+    .jb-product-photos {
+        padding: 45px 5%;
+    }
+
+    .jb-product-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .jb-product-main-image {
+        height: 300px;
+    }
+
+    .jb-product-side-images {
+        height: auto;
+        grid-template-rows: auto auto;
+    }
+
+    .jb-product-side-images > div {
+        height: 210px;
+    }
+
+    .jb-product-title {
+        font-size: 36px;
+    }
+
+    .jb-product-description {
+        font-size: 15px;
+    }
+}
+
+/* =====================================
+   JOHNSON'S BABY - CONTACT SECTION
+===================================== */
+
+.jb-contact-section {
+    background: #FFFBEA;
+    padding: 85px 7%;
+    width: 100%;
+    box-sizing: border-box;
+    color: #07516A;
+}
+
+.jb-contact-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* SECTION LABEL */
+
+.jb-contact-label {
+    color: #E9719E;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+/* HEADING */
+
+.jb-contact-inner h2 {
+    font-family: 'Outfit', sans-serif;
+    color: #07516A;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+    margin: 15px 0;
+    line-height: 1.2;
+}
+
+.jb-contact-inner h2 span {
+    color: #F3A0B8;
+}
+
+/* DESCRIPTION */
+
+.jb-contact-description {
+    color: #557985;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+/* FORM */
+
+.jb-contact-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.jb-contact-section input:not([type="hidden"]):not([type="checkbox"]),
+.jb-contact-section textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 17px 20px;
+    border: 1px solid #E9C7CD;
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: #07516A;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.jb-contact-section input::placeholder,
+.jb-contact-section textarea::placeholder {
+    color: #929A9A;
+}
+
+.jb-contact-section input:focus,
+.jb-contact-section textarea:focus {
+    border-color: #F3A0B8;
+    box-shadow: 0 0 0 3px rgba(243, 160, 184, 0.15);
+}
+
+/* MESSAGE BOX */
+
+.jb-contact-section textarea {
+    min-height: 145px;
+    resize: vertical;
+}
+
+/* SUBMIT BUTTON */
+
+.jb-contact-section button {
+    align-self: center;
+    padding: 17px 34px;
+    border: none;
+    border-radius: 50px;
+    background: #08677C;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.jb-contact-section button:hover {
+    background: #F3A0B8;
+    color: #07516A;
+    transform: translateY(-2px);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .jb-contact-section {
+        padding: 60px 6%;
+    }
+
+    .jb-contact-inner h2 {
+        font-size: 32px;
+    }
+
+    .jb-contact-description {
+        font-size: 14px;
+    }
+
+    .jb-contact-section button {
+        width: 100%;
+    }
+
+}
+
+/* =====================================
+   JOHNSON'S BABY - FOOTER
+===================================== */
+
+.jb-footer {
+    background: #FFF1CC;
+    padding: 45px 7% 25px;
+    color: #07516A;
+}
+
+.jb-footer-inner {
+    max-width: 1350px;
+    margin: 0 auto;
+}
+
+/* TOP AREA */
+
+.jb-footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding-bottom: 35px;
+}
+
+.jb-footer-brand h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+.jb-footer-brand h3 span {
+    color: #F3A0B8;
+}
+
+.jb-footer-brand p {
+    font-size: 14px;
+    color: #557985;
+    margin: 0;
+}
+
+/* FOOTER LINKS */
+
+.jb-footer-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.jb-footer-links a {
+    color: #07516A;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.jb-footer-links a:hover {
+    color: #E9719E;
+}
+
+/* BOTTOM AREA */
+
+.jb-footer-bottom {
+    border-top: 1px solid #E8D9B8;
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.jb-footer-bottom p {
+    font-size: 12px;
+    color: #71858A;
+    margin: 0;
+}
+
+.jb-footer-bottom span {
+    color: #E9719E;
+    font-size: 17px;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .jb-footer {
+        padding: 40px 6% 22px;
+    }
+
+    .jb-footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .jb-footer-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .jb-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+}
+
+/* JOHNSON'S BABY MAGICAL GLASS CURSOR */
+
+.johnsons-page .custom-cursor {
+    background: radial-gradient(
+        circle at 35% 25%,
+        #ffffff 0%,
+        rgba(255,255,255,0.95) 12%,
+        rgba(209,231,237,0.95) 42%,
+        rgba(249,195,208,0.85) 72%,
+        rgba(255,229,184,0.95) 100%
+    );
+
+    border: 1px solid rgba(255,255,255,0.95);
+
+    box-shadow:
+        inset 0 0 5px rgba(255,255,255,0.95),
+        0 0 8px rgba(209,231,237,0.8),
+        0 0 16px rgba(249,195,208,0.55);
+}
+
+.johnsons-page .custom-cursor::before {
+    background: conic-gradient(
+        from 0deg,
+        transparent,
+        rgba(209,231,237,0.95),
+        rgba(255,229,184,0.95),
+        rgba(249,195,208,0.95),
+        transparent,
+        rgba(255,255,255,0.9),
+        transparent
+    );
+}
+
+.johnsons-page,
+.johnsons-page * {
+    cursor: none !important;
+}
+
+/* JOHNSON'S BABY - FORCE GLASS CURSOR */
+
+body.johnsons-page .custom-cursor {
+    position: fixed !important;
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    min-height: 18px !important;
+    max-width: 18px !important;
+    max-height: 18px !important;
+    border-radius: 50% !important;
+    pointer-events: none !important;
+    z-index: 999999 !important;
+    overflow: hidden !important;
+    isolation: isolate !important;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+        circle at 35% 25%,
+        #ffffff 0%,
+        #D1E7ED 35%,
+        #F9C3D0 70%,
+        #FFE5B8 100%
+    ) !important;
+    border: 1px solid white !important;
+    box-shadow:
+        inset 0 0 5px white,
+        0 0 8px #D1E7ED,
+        0 0 16px #F9C3D0 !important;
+    animation: johnsonsOrbPulse 2.5s ease-in-out infinite !important;
+}
+
+body.johnsons-page .custom-cursor::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: -45% !important;
+    border-radius: 50% !important;
+    background: conic-gradient(
+        transparent,
+        #D1E7ED,
+        #FFE5B8,
+        #F9C3D0,
+        transparent
+    ) !important;
+    animation: johnsonsOrbSwirl 3s linear infinite !important;
+}
+
+body.johnsons-page .custom-cursor::after {
+    content: "" !important;
+    position: absolute !important;
+    width: 55% !important;
+    height: 35% !important;
+    top: 14% !important;
+    left: 15% !important;
+    border-radius: 50% !important;
+    background: white !important;
+}
+
+@keyframes johnsonsOrbPulse {
+    50% {
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+}
+
+@keyframes johnsonsOrbSwirl {
+    to { transform: rotate(360deg); }
+}
+
+body.johnsons-page,
+body.johnsons-page * {
+    cursor: none !important;
+}
+/* KEEP GLASS CURSOR FROM BLOCKING PAGE SCROLL */
+body.johnsons-page .custom-cursor {
+    pointer-events: none !important;
+    touch-action: none !important;
+}
+
+/* RESTORE NORMAL PAGE SCROLLING */
+html {
+    overflow-y: auto !important;
+    height: auto !important;
+}
+
+body.johnsons-page {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    height: auto !important;
+    min-height: 100vh;
+    touch-action: pan-y !important;
+}
+
+body.johnsons-page .custom-cursor {
+    pointer-events: none !important;
+}
+
+/* JOHNSON'S BABY - CONSISTENT SECTION LABELS */
+
+.jb-section-label {
+    display: inline-block;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: 3px !important;
+    line-height: 1.4 !important;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    padding: 0;
+}
