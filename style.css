@@ -13653,23 +13653,27 @@ a.project-image.mingo-image img {
     height: 100% !important;
     object-fit: contain !important;
 }
-/* FINAL FIX — MINGO SAME SIZE AS TRACE */
-.project-grid .mingo-image {
-    width: 100% !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    aspect-ratio: 16 / 9 !important;
-    padding: 0 !important;
+
+/* MINGO — MATCH TRACE CARD HEIGHT */
+
+.project-card:nth-child(2) > .project-link {
     display: block !important;
+    width: 100% !important;
+    height: 360px !important;
+    min-height: 360px !important;
+    max-height: 360px !important;
+    padding: 0 !important;
+    margin: 0 !important;
     overflow: hidden !important;
     box-sizing: border-box !important;
 }
 
-.project-grid .mingo-image img {
+.project-card:nth-child(2) > .project-link img {
+    display: block !important;
     width: 100% !important;
     height: 100% !important;
     object-fit: contain !important;
-    display: block !important;
+    object-position: center !important;
 }
+
 
