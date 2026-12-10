@@ -13424,5 +13424,62 @@ body.tab-inactive *::after {
     display: block;
 }
 
+/* FINAL FEATURED PROJECT CARD ALIGNMENT */
+
+.project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start !important;
+    gap: 28px;
+}
+
+.project-grid > .project-card {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    align-self: start;
+    min-width: 0;
+}
+
+/* Give every project image the same dimensions */
+.project-grid .project-image,
+.project-grid .trace-card-image {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 9;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+/* Fill the image area */
+.project-grid .project-image img,
+.project-grid .trace-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Keep MINGO artwork fully visible */
+.project-grid .mingo-image img {
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Other project images fill their frames */
+.project-grid .project-image:not(.mingo-image) img,
+.project-grid .trace-card-image img {
+    object-fit: cover;
+}
+
+/* Keep captions aligned */
+.project-grid .project-card > p {
+    margin-top: 15px;
+}
+
+@media (max-width: 650px) {
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 
 
