@@ -13613,4 +13613,26 @@ body.tab-inactive *::after {
     margin: 0 !important;
 }
 
+/* MINGO — MATCH THE TRACE IMAGE DIMENSIONS */
+
+.project-grid > .project-card:nth-child(2) > .project-link {
+    display: block !important;
+    width: 100% !important;
+    height: 440px !important;
+    min-height: 440px !important;
+    max-height: 440px !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.project-grid > .project-card:nth-child(2) > .project-link img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
 
