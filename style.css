@@ -13394,29 +13394,6 @@ body.tab-inactive *::after {
 .hero-waveform {
     cursor: pointer;
 }
-/* MUSIC HOVER EFFECT */
 
-.hero-waveform span,
-.music-hint {
-    transition: all 0.3s ease;
-}
-
-.hero-waveform:hover {
-    transform: scale(1.05);
-}
-
-.hero-waveform:hover span {
-    filter: brightness(1.5);
-}
-
-.music-hint {
-    cursor: pointer;
-    transition: opacity 0.3s ease, letter-spacing 0.3s ease;
-}
-
-.music-hint:hover {
-    opacity: 1;
-    letter-spacing: 3px;
-}
 
 
