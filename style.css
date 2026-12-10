@@ -13423,42 +13423,6 @@ body.tab-inactive *::after {
     from { transform: scaleY(0.7); }
     to { transform: scaleY(1.4); }
 }
-/* WAVEFORM HOVER + CLICK */
-.hero-waveform {
-    cursor: pointer;
-    pointer-events: auto;
-    transition: transform 0.3s ease;
-}
 
-.hero-waveform:hover {
-    transform: scale(1.08);
-}
-
-.hero-waveform span {
-    pointer-events: none;
-    transform-origin: center;
-}
-
-.hero-waveform:hover span {
-    animation: musicHover 0.5s ease-in-out infinite alternate;
-}
-
-@keyframes musicHover {
-    from {
-        transform: scaleY(0.7);
-    }
-    to {
-        transform: scaleY(1.4);
-    }
-}
-
-.music-hint {
-    cursor: pointer;
-    transition: opacity 0.3s ease;
-}
-
-.music-hint:hover {
-    opacity: 1;
-}
 
 
