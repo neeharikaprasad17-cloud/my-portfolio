@@ -13587,20 +13587,30 @@ body.tab-inactive *::after {
     object-fit: contain !important;
     object-position: center !important;
 }
-.project-grid > .project-card:nth-of-type(2) > a.mingo-image {
-    height: 360px !important;
-    min-height: 360px !important;
-    max-height: 360px !important;
-    width: 100% !important;
+
+/* MINGO — MATCH TRACE IMAGE HEIGHT */
+
+.project-card:nth-child(2) > a.mingo-image {
     display: block !important;
-    overflow: hidden !important;
+    width: 100% !important;
+    height: 360px !important;
+    min-height: 0 !important;
+    max-height: 360px !important;
+    padding: 0 !important;
+    margin: 0 !important;
     box-sizing: border-box !important;
+    overflow: hidden !important;
+    flex: 0 0 360px !important;
+    background: #F3C844 !important;
 }
 
-.project-grid > .project-card:nth-of-type(2) > a.mingo-image img {
+.project-card:nth-child(2) > a.mingo-image img {
+    display: block !important;
     width: 100% !important;
     height: 100% !important;
+    max-height: 100% !important;
     object-fit: contain !important;
-    display: block !important;
+    margin: 0 !important;
 }
+
 
