@@ -13394,42 +13394,6 @@ body.tab-inactive *::after {
 .hero-waveform {
     cursor: pointer;
 }
-/* MUSIC HOVER EFFECT */
 
-.hero-waveform {
-    cursor: pointer;
-    transition: transform 0.3s ease;
-}
-
-.hero-waveform:hover {
-    transform: scale(1.08);
-}
-
-.hero-waveform:hover span {
-    animation: musicHover 0.5s ease-in-out infinite alternate;
-}
-
-.music-hint {
-    cursor: pointer;
-    transition: opacity 0.3s ease, letter-spacing 0.3s ease;
-}
-
-.music-hint:hover {
-    opacity: 1;
-    letter-spacing: 3px;
-}
-
-@keyframes musicHover {
-    from { transform: scaleY(0.7); }
-    to { transform: scaleY(1.4); }
-}
-/* Clean music waveform interaction */
-.hero-waveform {
-    cursor: pointer;
-}
-
-.music-hint {
-    cursor: pointer;
-}
 
 
