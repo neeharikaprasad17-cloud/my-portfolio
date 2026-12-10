@@ -13521,9 +13521,9 @@ body.tab-inactive *::after {
 .project-grid > .project-card:nth-child(2) > a.mingo-image {
     display: block !important;
     width: 100% !important;
-    height: 360px !important;
-    min-height: 360px !important;
-    max-height: 360px !important;
+    height: 351px !important;
+min-height: 351px !important;
+max-height: 351px !important;
     aspect-ratio: auto !important;
     padding: 0 !important;
     margin: 0 !important;
