@@ -1299,6 +1299,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 hint.textContent = "♫ MUSIC ON — TAP TO PAUSE";
                 waveform.setAttribute("aria-label", "Pause sitar music");
                 waveform.classList.add("music-playing");
+                waveform.classList.remove("music-playing");
 
             } catch (error) {
                 console.error("Music playback failed:", error);

@@ -13423,6 +13423,13 @@ body.tab-inactive *::after {
     from { transform: scaleY(0.7); }
     to { transform: scaleY(1.4); }
 }
+/* Animate waveform only when music is playing */
+.hero-waveform:hover span {
+    animation: none;
+}
 
+.hero-waveform.music-playing:hover span {
+    animation: musicHover 0.5s ease-in-out infinite alternate;
+}
 
 
