@@ -1277,3 +1277,51 @@ if (window.matchMedia("(pointer: fine)").matches) {
 
     moveCursor();
 }
+// PORTFOLIO BACKGROUND MUSIC
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const music = document.getElementById("portfolioMusic");
+    const waveform = document.getElementById("musicWaveform");
+    const hint = document.getElementById("musicHint");
+
+    if (!music || !waveform || !hint) return;
+
+    music.loop = true;
+    music.volume = 0.35;
+
+    async function toggleMusic() {
+
+        if (music.paused) {
+            try {
+                await music.play();
+
+                hint.textContent = "♫ MUSIC ON — TAP TO PAUSE";
+                waveform.setAttribute("aria-label", "Pause sitar music");
+                waveform.classList.add("music-playing");
+
+            } catch (error) {
+                console.error("Music playback failed:", error);
+                hint.textContent = "UNABLE TO PLAY MUSIC";
+            }
+
+        } else {
+            music.pause();
+
+            hint.textContent = "♪ TAP TO ENABLE SOUND";
+            waveform.setAttribute("aria-label", "Play sitar music");
+            waveform.classList.remove("music-playing");
+        }
+    }
+
+    waveform.addEventListener("click", toggleMusic);
+    hint.addEventListener("click", toggleMusic);
+
+    waveform.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggleMusic();
+        }
+    });
+
+});

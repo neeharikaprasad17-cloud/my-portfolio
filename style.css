@@ -13386,6 +13386,13 @@ body.tab-inactive *::after {
         scroll-behavior: auto;
     }
 }
+.music-hint {
+    cursor: pointer;
+    width: fit-content;
+}
 
+.hero-waveform {
+    cursor: pointer;
+}
 
 
