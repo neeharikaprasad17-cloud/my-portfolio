@@ -3,9 +3,14 @@
 img, video, svg, canvas, iframe { max-width: 100%; }
 input, textarea, select { max-width: 100%; min-width: 0; }
 main, section, article, [class*="grid"] > *, [class*="layout"] > * { min-width: 0; }
-@media (hover: none), (pointer: coarse) {
-  html body .custom-cursor { display: none !important; }
-  html body, html body * { cursor: auto !important; }
+@media (max-width: 760px) and (hover: none) and (pointer: coarse) {
+    html body .custom-cursor {
+        display: none !important;
+    }
+
+    html body, html body * {
+        cursor: auto !important;
+    }
 }
 @media (max-width: 1100px) {
   body .hero-layout { gap: 32px !important; }
