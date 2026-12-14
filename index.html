@@ -342,17 +342,25 @@ body.doodle-active #doodle-hint {
 /* Clickable hint */
 
 .portrait-play-hint {
-    position: absolute;
-    bottom: -30px;
-    right: 0;
-    background: transparent;
-    border: none;
+    position: absolute !important;
+    top: 20px !important;
+    left: 20px !important;
+    bottom: auto !important;
+    right: auto !important;
+
+    background: #080808;
     color: #FFEB00;
-    font-family: "Comic Sans MS", cursive;
-    font-size: 15px;
+    border: 1px solid #FFEB00;
+    border-radius: 30px;
+
+    padding: 9px 15px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+
     transform: rotate(-5deg);
-    z-index: 11;
-    padding: 5px;
+    z-index: 100;
+    pointer-events: auto;
     transition: transform 0.3s ease;
 }
 
