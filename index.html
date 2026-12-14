@@ -2213,7 +2213,7 @@ body.doodle-active #doodle-hint {
 
     function update() {
 
-        const value = Number(slider.value);
+        const value = 100 - Number(slider.value);
         const reveal = 100 - value;
 
         slider.setAttribute(
@@ -2229,15 +2229,7 @@ body.doodle-active #doodle-hint {
             "active", value > 0
         );
 
-        slider.style.background =
-            `linear-gradient(
-                to right,
-                #666666 0%,
-                #666666 ${value}%,
-                #FFEB00 ${value}%,
-                #FFEB00 100%
-            )`;
-
+        slider.style.background = "#666666";
         /* Fully finished website */
 
         if (value === 100) {
@@ -2281,7 +2273,7 @@ body.doodle-active #doodle-hint {
 
         if (e.key === "Escape" && active) {
 
-            slider.value = 100;
+            slider.value = 0;
             update();
 
         }
@@ -2296,6 +2288,78 @@ body.doodle-active #doodle-hint {
 })();
 
 </script>
+<style>
+
+#bp-slider-box {
+    left: 24px;
+    bottom: 24px;
+    transform: none;
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(10,10,10,0.85);
+    border: none;
+    border-radius: 6px;
+    box-shadow: none;
+    opacity: 0.65;
+    transition: opacity 0.3s ease;
+}
+
+#bp-slider-box:hover,
+#bp-slider-box:focus-within {
+    opacity: 1;
+}
+
+#bp-slider-title,
+#bp-hint {
+    display: none;
+}
+
+#bp-slider {
+    width: 75px;
+    height: 2px;
+    margin: 0;
+    order: 2;
+}
+
+#bp-slider::-webkit-slider-thumb {
+    width: 10px;
+    height: 10px;
+}
+
+#bp-slider::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+}
+
+.bp-labels {
+    display: contents;
+}
+
+#bp-final-label {
+    order: 1;
+}
+
+#bp-wire-label {
+    order: 3;
+}
+
+.bp-labels span {
+    font-size: 10px;
+    letter-spacing: 0;
+    text-transform: capitalize;
+}
+
+@media (max-width: 760px) {
+    #bp-slider-box {
+        left: 10px;
+        bottom: 15px;
+    }
+}
+
+</style>
 </body>
 </html>
 
