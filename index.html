@@ -387,450 +387,7 @@ body.doodle-active #doodle-hint {
 
 </style>
 </head>
-<!-- CREATIVE PLAYGROUND -->
 
-<canvas id="doodle-canvas" aria-hidden="true"></canvas>
-
-<div id="doodle-hint">
-    Go on, make a mess. ✳
-</div>
-
-<div id="creative-tools">
-
-    <button id="doodle-toggle" aria-pressed="false">
-        ✎ DOODLE
-    </button>
-
-    <button id="doodle-clear" hidden>
-        CLEAR
-    </button>
-
-</div>
-
-<!-- SECRET EASTER EGG -->
-
-<dialog id="curiosity-secret">
-
-    <span class="secret-star">✳</span>
-
-    <p>YOU FOUND A LITTLE SECRET.</p>
-
-    <h2>CURIOUS<br>BY NATURE.</h2>
-
-    <p>
-        I knew you'd be curious enough to find this.
-        Never stop exploring, experimenting and
-        asking "what if?"
-    </p>
-
-    <button id="secret-close">
-        KEEP EXPLORING ↗
-    </button>
-
-</dialog>
-<script>
-
-(() => {
-
-    /* =================================
-       DOODLE MODE
-       ================================= */
-
-    const canvas = document.getElementById("doodle-canvas");
-    const ctx = canvas.getContext("2d");
-
-    const toggle = document.getElementById("doodle-toggle");
-    const clear = document.getElementById("doodle-clear");
-
-    let enabled = false;
-    let drawing = false;
-
-    function resizeCanvas() {
-
-        const ratio = window.devicePixelRatio || 1;
-
-        canvas.width = window.innerWidth * ratio;
-        canvas.height = window.innerHeight * ratio;
-
-        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-        ctx.strokeStyle = "#FFEB00";
-        ctx.lineWidth = 3;
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-
-    }
-
-    resizeCanvas();
-
-    window.addEventListener("resize", resizeCanvas);
-
-    function setDoodleMode(value) {
-
-        enabled = value;
-        drawing = false;
-
-        document.body.classList.toggle(
-            "doodle-active", enabled
-        );
-
-        toggle.classList.toggle("active", enabled);
-
-        toggle.setAttribute("aria-pressed", enabled);
-
-        toggle.textContent = enabled
-            ? "✕ EXIT DOODLE"
-            : "✎ DOODLE";
-
-        clear.hidden = !enabled;
-
-        if (!enabled) {
-            ctx.clearRect(
-                0, 0,
-                window.innerWidth,
-                window.innerHeight
-            );
-        }
-
-    }
-
-    toggle.addEventListener("click", () => {
-        setDoodleMode(!enabled);
-    });
-
-    clear.addEventListener("click", () => {
-
-        ctx.clearRect(
-            0, 0,
-            window.innerWidth,
-            window.innerHeight
-        );
-
-    });
-
-    canvas.addEventListener("pointerdown", e => {
-
-        if (!enabled) return;
-
-        drawing = true;
-
-        canvas.setPointerCapture(e.pointerId);
-
-        ctx.beginPath();
-        ctx.moveTo(e.clientX, e.clientY);
-
-    });
-
-    canvas.addEventListener("pointermove", e => {
-
-        if (!drawing || !enabled) return;
-
-        ctx.lineTo(e.clientX, e.clientY);
-        ctx.stroke();
-
-    });
-
-    canvas.addEventListener("pointerup", () => {
-        drawing = false;
-    });
-
-    canvas.addEventListener("pointercancel", () => {
-        drawing = false;
-    });
-
-    document.addEventListener("keydown", e => {
-
-        if (e.key === "Escape" && enabled) {
-            setDoodleMode(false);
-        }
-
-    });
-
-    /* =================================
-       HIDDEN EASTER EGG
-       ================================= */
-
-    const logo = document.querySelector(".navbar .logo");
-
-    const secret = document.getElementById(
-        "curiosity-secret"
-    );
-
-    let clicks = 0;
-    let resetTimer;
-
-    if (logo) {
-
-        logo.title = "Curiosity is a good thing...";
-
-        logo.addEventListener("click", e => {
-
-            clicks++;
-
-            clearTimeout(resetTimer);
-
-            resetTimer = setTimeout(() => {
-                clicks = 0;
-            }, 1200);
-
-            if (clicks === 3) {
-
-                e.preventDefault();
-
-                clicks = 0;
-
-                setDoodleMode(false);
-
-                secret.showModal();
-
-            }
-
-        });
-
-    }
-
-    document.getElementById("secret-close")
-        .addEventListener("click", () => {
-
-            secret.close();
-
-        });
-
-    /* =================================
-       PROJECT-SPECIFIC ANIMATIONS
-       ================================= */
-
-    const effects = {
-
-        trace: `
-            <svg class="play-trace"
-                 viewBox="0 0 400 250">
-
-                <path
-                    d="M25 190 C90 20 170 230 230 100
-                       S330 20 375 60"
-                    fill="none"
-                    stroke="#FFEB00"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                />
-
-                <circle cx="25" cy="190"
-                        r="5" fill="#FFEB00"/>
-
-                <circle cx="375" cy="60"
-                        r="5" fill="#FFEB00"/>
-
-            </svg>
-        `,
-
-        mingo: `
-            <span class="play-dice">⚄</span>
-        `,
-
-        epoch: `
-            <div class="play-page"></div>
-        `,
-
-        johnsons: `
-            <span class="play-sparkle"
-                  style="top:15%;right:15%">✧</span>
-
-            <span class="play-sparkle"
-                  style="top:30%;right:8%;
-                         font-size:20px">✦</span>
-
-            <span class="play-sparkle"
-                  style="bottom:15%;left:12%">✧</span>
-        `,
-
-        revastra: `
-            <span class="play-exchange">⇄</span>
-        `
-
-    };
-
-    document.querySelectorAll(
-        ".project-grid .project-image"
-    ).forEach(image => {
-
-        const link = image.closest("a")
-            || image.querySelector("a")
-            || image.closest(".project-card")
-                    ?.querySelector("a");
-
-        if (!link) return;
-
-        const href = (
-            link.getAttribute("href") || ""
-        ).toLowerCase();
-
-        const project = Object.keys(effects)
-            .find(name => href.includes(name));
-
-        if (!project) return;
-
-        const effect = document.createElement("div");
-
-        effect.className = "play-project-effect";
-
-        effect.setAttribute("aria-hidden", "true");
-
-        effect.innerHTML = effects[project];
-
-        image.appendChild(effect);
-
-    });
-
-})();
-
-</script>
-<script>
-
-(() => {
-
-    const portrait = document.querySelector(".hero-portrait");
-
-    if (!portrait) return;
-
-    /* Create handwritten doodles */
-
-    const doodles = document.createElement("div");
-
-    doodles.className = "portrait-doodles";
-    doodles.setAttribute("aria-hidden", "true");
-
-    doodles.innerHTML = 
-
-    <svg viewBox="0 0 300 400"
-         preserveAspectRatio="none"
-         width="100%"
-         height="100%"
-         style="overflow:visible">
-
-        <g fill="none"
-           stroke="#FFEB00"
-           stroke-width="2.5"
-           stroke-linecap="round"
-           stroke-linejoin="round">
-
-            <!-- Hand-drawn star -->
-
-            <path d="
-                M25 45
-                L31 61 L48 63
-                L35 74 L39 91
-                L25 81 L11 91
-                L15 74 L2 63
-                L19 61 Z
-            "/>
-
-            <!-- Small sparkle -->
-
-            <path d="
-                M260 30 L260 65
-                M243 47 L277 47
-                M249 36 L271 58
-                M271 36 L249 58
-            "/>
-
-            <!-- Heart -->
-
-            <path d="
-                M260 240
-                C235 215 220 245 260 270
-                C300 245 285 215 260 240 Z
-            "/>
-
-            <!-- Curved arrow -->
-
-            <path d="
-                M15 190
-                Q-5 150 50 135
-                M36 127 L50 135 L39 147
-            "/>
-
-            <!-- Decorative lines -->
-
-            <path d="
-                M18 305 L5 290
-                M13 325 L-5 320
-                M270 110 L290 100
-                M278 130 L295 130
-            "/>
-
-            <!-- Handwritten underline -->
-
-            <path d="
-                M65 367
-                Q150 378 240 360
-            "/>
-
-        </g>
-
-        <!-- Handwritten annotations -->
-
-        <g fill="#FFEB00"
-           font-family="Comic Sans MS, cursive"
-           font-size="15">
-
-            <text x="5" y="210"
-                  transform="rotate(-10 5 210)">
-                That's me!
-            </text>
-
-            <text x="150" y="355"
-                  text-anchor="middle"
-                  font-size="21"
-                  transform="rotate(-5 150 355)">
-                Creative chaos.
-            </text>
-
-            <text x="205" y="95"
-                  transform="rotate(10 205 95)">
-                Stay curious!
-            </text>
-
-        </g>
-
-    </svg>
-
-    ;
-
-    portrait.appendChild(doodles);
-
-    /* Add clickable hint */
-
-    const hint = document.createElement("button");
-
-    hint.type = "button";
-    hint.className = "portrait-play-hint";
-    hint.textContent = "Psst... click me! ↗";
-    hint.setAttribute("aria-pressed", "false");
-
-    portrait.appendChild(hint);
-
-    /* Toggle playful portrait */
-
-    portrait.addEventListener("click", () => {
-
-        if (document.body.classList.contains("doodle-active")) {
-            return;
-        }
-
-        const active = portrait.classList.toggle("playful");
-
-        hint.setAttribute("aria-pressed", String(active));
-
-        hint.textContent = active
-            ? "Okay, back to business ↗"
-            : "Psst... click me! ↗";
-
-    });
-
-})();
-
-</script>
 <body>
 
 <nav class="navbar">
@@ -1262,6 +819,450 @@ body.doodle-active #doodle-hint {
 
 <script src="script.js"></script>
 <script src="/performance.js" defer></script>
+<!-- CREATIVE PLAYGROUND -->
+
+<canvas id="doodle-canvas" aria-hidden="true"></canvas>
+
+<div id="doodle-hint">
+    Go on, make a mess. ✳
+</div>
+
+<div id="creative-tools">
+
+    <button id="doodle-toggle" aria-pressed="false">
+        ✎ DOODLE
+    </button>
+
+    <button id="doodle-clear" hidden>
+        CLEAR
+    </button>
+
+</div>
+
+<!-- SECRET EASTER EGG -->
+
+<dialog id="curiosity-secret">
+
+    <span class="secret-star">✳</span>
+
+    <p>YOU FOUND A LITTLE SECRET.</p>
+
+    <h2>CURIOUS<br>BY NATURE.</h2>
+
+    <p>
+        I knew you'd be curious enough to find this.
+        Never stop exploring, experimenting and
+        asking "what if?"
+    </p>
+
+    <button id="secret-close">
+        KEEP EXPLORING ↗
+    </button>
+
+</dialog>
+<script>
+
+(() => {
+
+    /* =================================
+       DOODLE MODE
+       ================================= */
+
+    const canvas = document.getElementById("doodle-canvas");
+    const ctx = canvas.getContext("2d");
+
+    const toggle = document.getElementById("doodle-toggle");
+    const clear = document.getElementById("doodle-clear");
+
+    let enabled = false;
+    let drawing = false;
+
+    function resizeCanvas() {
+
+        const ratio = window.devicePixelRatio || 1;
+
+        canvas.width = window.innerWidth * ratio;
+        canvas.height = window.innerHeight * ratio;
+
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        ctx.strokeStyle = "#FFEB00";
+        ctx.lineWidth = 3;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+    }
+
+    resizeCanvas();
+
+    window.addEventListener("resize", resizeCanvas);
+
+    function setDoodleMode(value) {
+
+        enabled = value;
+        drawing = false;
+
+        document.body.classList.toggle(
+            "doodle-active", enabled
+        );
+
+        toggle.classList.toggle("active", enabled);
+
+        toggle.setAttribute("aria-pressed", enabled);
+
+        toggle.textContent = enabled
+            ? "✕ EXIT DOODLE"
+            : "✎ DOODLE";
+
+        clear.hidden = !enabled;
+
+        if (!enabled) {
+            ctx.clearRect(
+                0, 0,
+                window.innerWidth,
+                window.innerHeight
+            );
+        }
+
+    }
+
+    toggle.addEventListener("click", () => {
+        setDoodleMode(!enabled);
+    });
+
+    clear.addEventListener("click", () => {
+
+        ctx.clearRect(
+            0, 0,
+            window.innerWidth,
+            window.innerHeight
+        );
+
+    });
+
+    canvas.addEventListener("pointerdown", e => {
+
+        if (!enabled) return;
+
+        drawing = true;
+
+        canvas.setPointerCapture(e.pointerId);
+
+        ctx.beginPath();
+        ctx.moveTo(e.clientX, e.clientY);
+
+    });
+
+    canvas.addEventListener("pointermove", e => {
+
+        if (!drawing || !enabled) return;
+
+        ctx.lineTo(e.clientX, e.clientY);
+        ctx.stroke();
+
+    });
+
+    canvas.addEventListener("pointerup", () => {
+        drawing = false;
+    });
+
+    canvas.addEventListener("pointercancel", () => {
+        drawing = false;
+    });
+
+    document.addEventListener("keydown", e => {
+
+        if (e.key === "Escape" && enabled) {
+            setDoodleMode(false);
+        }
+
+    });
+
+    /* =================================
+       HIDDEN EASTER EGG
+       ================================= */
+
+    const logo = document.querySelector(".navbar .logo");
+
+    const secret = document.getElementById(
+        "curiosity-secret"
+    );
+
+    let clicks = 0;
+    let resetTimer;
+
+    if (logo) {
+
+        logo.title = "Curiosity is a good thing...";
+
+        logo.addEventListener("click", e => {
+
+            clicks++;
+
+            clearTimeout(resetTimer);
+
+            resetTimer = setTimeout(() => {
+                clicks = 0;
+            }, 1200);
+
+            if (clicks === 3) {
+
+                e.preventDefault();
+
+                clicks = 0;
+
+                setDoodleMode(false);
+
+                secret.showModal();
+
+            }
+
+        });
+
+    }
+
+    document.getElementById("secret-close")
+        .addEventListener("click", () => {
+
+            secret.close();
+
+        });
+
+    /* =================================
+       PROJECT-SPECIFIC ANIMATIONS
+       ================================= */
+
+    const effects = {
+
+        trace: `
+            <svg class="play-trace"
+                 viewBox="0 0 400 250">
+
+                <path
+                    d="M25 190 C90 20 170 230 230 100
+                       S330 20 375 60"
+                    fill="none"
+                    stroke="#FFEB00"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                />
+
+                <circle cx="25" cy="190"
+                        r="5" fill="#FFEB00"/>
+
+                <circle cx="375" cy="60"
+                        r="5" fill="#FFEB00"/>
+
+            </svg>
+        `,
+
+        mingo: `
+            <span class="play-dice">⚄</span>
+        `,
+
+        epoch: `
+            <div class="play-page"></div>
+        `,
+
+        johnsons: `
+            <span class="play-sparkle"
+                  style="top:15%;right:15%">✧</span>
+
+            <span class="play-sparkle"
+                  style="top:30%;right:8%;
+                         font-size:20px">✦</span>
+
+            <span class="play-sparkle"
+                  style="bottom:15%;left:12%">✧</span>
+        `,
+
+        revastra: `
+            <span class="play-exchange">⇄</span>
+        `
+
+    };
+
+    document.querySelectorAll(
+        ".project-grid .project-image"
+    ).forEach(image => {
+
+        const link = image.closest("a")
+            || image.querySelector("a")
+            || image.closest(".project-card")
+                    ?.querySelector("a");
+
+        if (!link) return;
+
+        const href = (
+            link.getAttribute("href") || ""
+        ).toLowerCase();
+
+        const project = Object.keys(effects)
+            .find(name => href.includes(name));
+
+        if (!project) return;
+
+        const effect = document.createElement("div");
+
+        effect.className = "play-project-effect";
+
+        effect.setAttribute("aria-hidden", "true");
+
+        effect.innerHTML = effects[project];
+
+        image.appendChild(effect);
+
+    });
+
+})();
+
+</script>
+<script>
+
+(() => {
+
+    const portrait = document.querySelector(".hero-portrait");
+
+    if (!portrait) return;
+
+    /* Create handwritten doodles */
+
+    const doodles = document.createElement("div");
+
+    doodles.className = "portrait-doodles";
+    doodles.setAttribute("aria-hidden", "true");
+
+   doodles.innerHTML = `
+
+    <svg viewBox="0 0 300 400"
+         preserveAspectRatio="none"
+         width="100%"
+         height="100%"
+         style="overflow:visible">
+
+        <g fill="none"
+           stroke="#FFEB00"
+           stroke-width="2.5"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+            <!-- Hand-drawn star -->
+
+            <path d="
+                M25 45
+                L31 61 L48 63
+                L35 74 L39 91
+                L25 81 L11 91
+                L15 74 L2 63
+                L19 61 Z
+            "/>
+
+            <!-- Small sparkle -->
+
+            <path d="
+                M260 30 L260 65
+                M243 47 L277 47
+                M249 36 L271 58
+                M271 36 L249 58
+            "/>
+
+            <!-- Heart -->
+
+            <path d="
+                M260 240
+                C235 215 220 245 260 270
+                C300 245 285 215 260 240 Z
+            "/>
+
+            <!-- Curved arrow -->
+
+            <path d="
+                M15 190
+                Q-5 150 50 135
+                M36 127 L50 135 L39 147
+            "/>
+
+            <!-- Decorative lines -->
+
+            <path d="
+                M18 305 L5 290
+                M13 325 L-5 320
+                M270 110 L290 100
+                M278 130 L295 130
+            "/>
+
+            <!-- Handwritten underline -->
+
+            <path d="
+                M65 367
+                Q150 378 240 360
+            "/>
+
+        </g>
+
+        <!-- Handwritten annotations -->
+
+        <g fill="#FFEB00"
+           font-family="Comic Sans MS, cursive"
+           font-size="15">
+
+            <text x="5" y="210"
+                  transform="rotate(-10 5 210)">
+                That's me!
+            </text>
+
+            <text x="150" y="355"
+                  text-anchor="middle"
+                  font-size="21"
+                  transform="rotate(-5 150 355)">
+                Creative chaos.
+            </text>
+
+            <text x="205" y="95"
+                  transform="rotate(10 205 95)">
+                Stay curious!
+            </text>
+
+        </g>
+
+     </svg>
+
+    `;
+
+    portrait.appendChild(doodles);
+
+    /* Add clickable hint */
+
+    const hint = document.createElement("button");
+
+    hint.type = "button";
+    hint.className = "portrait-play-hint";
+    hint.textContent = "Psst... click me! ↗";
+    hint.setAttribute("aria-pressed", "false");
+
+    portrait.appendChild(hint);
+
+    /* Toggle playful portrait */
+
+    portrait.addEventListener("click", () => {
+
+        if (document.body.classList.contains("doodle-active")) {
+            return;
+        }
+
+        const active = portrait.classList.toggle("playful");
+
+        hint.setAttribute("aria-pressed", String(active));
+
+        hint.textContent = active
+            ? "Okay, back to business ↗"
+            : "Psst... click me! ↗";
+
+    });
+
+})();
+
+</script>
 </body>
 </html>
 
