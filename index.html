@@ -2605,26 +2605,34 @@ bottom: 24px;
 
     const observer = new IntersectionObserver(entries => {
 
-        entries.forEach(entry => {
+    entries.forEach(entry => {
 
-            if (entry.isIntersecting) {
+        if (entry.isIntersecting) {
 
-                heart.classList.add("heartbeat");
-heart.textContent = "♥";
+            heart.classList.add("heartbeat");
+            heart.textContent = "♥";
 
-setTimeout(() => {
-    heart.classList.remove("heartbeat");
-    heart.textContent = "♡";
-}, 1600);
-                observer.disconnect();
+        } else {
 
-            }
+            heart.classList.remove("heartbeat");
+            heart.textContent = "♡";
 
-        });
+        }
 
-    }, { threshold: 0.5 });
+    });
 
-    observer.observe(heart);
+}, { threshold: 0.5 });
+
+heart.addEventListener("animationend", e => {
+
+    if (e.animationName === "gentleHeartbeat") {
+
+        heart.classList.remove("heartbeat");
+        heart.textContent = "♡";
+
+    }
+
+});
 
 })();
 
