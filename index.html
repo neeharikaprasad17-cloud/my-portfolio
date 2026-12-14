@@ -1715,6 +1715,587 @@ body.doodle-active #doodle-hint {
 })();
 
 </script>
+<!-- BEHIND THE PIXELS — WIREFRAME SLIDER -->
+
+<style>
+
+#bp-slider-box {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    padding: 14px 20px;
+    background: #111111;
+    border: 1px solid #444444;
+    border-radius: 16px;
+    z-index: 99996;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+    font-family: inherit;
+}
+
+#bp-slider-title {
+    color: #FFEB00;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+#bp-slider {
+    display: block;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 3px;
+    background: #666666;
+    border-radius: 10px;
+    outline: none;
+    cursor: ew-resize !important;
+    margin: 12px 0;
+}
+
+#bp-slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 17px;
+    height: 17px;
+    background: #FFEB00;
+    border-radius: 50%;
+    border: none;
+    cursor: ew-resize !important;
+}
+
+#bp-slider::-moz-range-thumb {
+    width: 17px;
+    height: 17px;
+    background: #FFEB00;
+    border-radius: 50%;
+    border: none;
+    cursor: ew-resize !important;
+}
+
+#bp-slider:focus-visible {
+    outline: 2px solid #FFEB00;
+    outline-offset: 7px;
+}
+
+.bp-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    color: #AAAAAA;
+    font-size: 9px;
+    letter-spacing: 0.7px;
+}
+
+.bp-labels span.active {
+    color: #FFEB00;
+}
+
+#bp-hint {
+    color: #888888;
+    font-size: 9px;
+    text-align: center;
+    margin-top: 9px;
+    font-style: italic;
+}
+
+/* Wireframe overlay */
+
+#bp-wireframe {
+    position: fixed;
+    inset: 0;
+    z-index: 99970;
+    pointer-events: none;
+    overflow: hidden;
+    background: #202020;
+}
+
+#bp-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#bp-divider {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background: #FFEB00;
+    z-index: 99971;
+    pointer-events: none;
+}
+
+#bp-wireframe[hidden],
+#bp-divider[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 760px) {
+
+    #bp-slider-box {
+        width: 200px;
+        bottom: 75px;
+        padding: 10px 14px;
+    }
+
+    #bp-slider-title {
+        font-size: 9px;
+    }
+
+    #bp-hint {
+        font-size: 8px;
+    }
+
+}
+
+</style>
+
+<!-- Slider controls -->
+
+<div id="bp-slider-box">
+
+    <div id="bp-slider-title">
+        ✳ BEHIND THE PIXELS
+    </div>
+
+    <input type="range"
+           id="bp-slider"
+           min="0"
+           max="100"
+           value="100"
+           aria-label="Wireframe to final design">
+
+    <div class="bp-labels">
+        <span id="bp-wire-label">WIREFRAME</span>
+        <span id="bp-final-label" class="active">
+            FINAL DESIGN
+        </span>
+    </div>
+
+    <div id="bp-hint">
+        Drag to explore my design process.
+    </div>
+
+</div>
+
+<!-- Wireframe layer -->
+
+<div id="bp-wireframe" hidden aria-hidden="true">
+    <canvas id="bp-canvas"></canvas>
+</div>
+
+<div id="bp-divider" hidden aria-hidden="true"></div>
+
+<script>
+
+(() => {
+
+    const slider = document.querySelector("#bp-slider");
+    const layer = document.querySelector("#bp-wireframe");
+    const divider = document.querySelector("#bp-divider");
+    const canvas = document.querySelector("#bp-canvas");
+    const ctx = canvas.getContext("2d");
+
+    const wireLabel = document.querySelector("#bp-wire-label");
+    const finalLabel = document.querySelector("#bp-final-label");
+
+    if (!ctx) {
+        document.querySelector("#bp-slider-box").hidden = true;
+        return;
+    }
+
+    let frame = 0;
+    let active = false;
+
+    /* Check visible elements */
+
+    function visible(el) {
+
+        const r = el.getBoundingClientRect();
+        const s = getComputedStyle(el);
+
+        return r.width > 0 &&
+               r.height > 0 &&
+               r.bottom > 0 &&
+               r.top < window.innerHeight &&
+               s.visibility !== "hidden" &&
+               s.display !== "none";
+
+    }
+
+    /* Draw layout boundaries */
+
+    function outline(el, label = "") {
+
+        if (!visible(el)) return;
+
+        const r = el.getBoundingClientRect();
+
+        ctx.strokeStyle = "#777777";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([5, 5]);
+
+        ctx.strokeRect(
+            r.left, r.top, r.width, r.height
+        );
+
+        ctx.setLineDash([]);
+
+        if (label) {
+
+            ctx.font = "10px monospace";
+
+            const w = ctx.measureText(label).width + 12;
+
+            ctx.fillStyle = "#333333";
+            ctx.fillRect(r.left, r.top, w, 19);
+
+            ctx.fillStyle = "#BBBBBB";
+            ctx.fillText(label, r.left + 6, r.top + 13);
+
+        }
+
+    }
+
+    /* Replace images with crossed placeholders */
+
+    function placeholder(el, label) {
+
+        if (!visible(el)) return;
+
+        const r = el.getBoundingClientRect();
+
+        ctx.fillStyle = "#303030";
+
+        ctx.fillRect(
+            r.left, r.top, r.width, r.height
+        );
+
+        ctx.strokeStyle = "#888888";
+        ctx.lineWidth = 1;
+
+        ctx.strokeRect(
+            r.left, r.top, r.width, r.height
+        );
+
+        ctx.beginPath();
+
+        ctx.moveTo(r.left, r.top);
+        ctx.lineTo(r.right, r.bottom);
+
+        ctx.moveTo(r.right, r.top);
+        ctx.lineTo(r.left, r.bottom);
+
+        ctx.stroke();
+
+        if (r.width < 65 || r.height < 25) return;
+
+        const x = r.left + r.width / 2;
+        const y = r.top + r.height / 2;
+
+        ctx.font = "10px monospace";
+
+        const w = ctx.measureText(label).width + 16;
+
+        ctx.fillStyle = "#202020";
+        ctx.fillRect(x - w / 2, y - 12, w, 24);
+
+        ctx.fillStyle = "#BBBBBB";
+        ctx.textAlign = "center";
+
+        ctx.fillText(label, x, y + 4);
+
+        ctx.textAlign = "left";
+
+    }
+
+    /* Convert typography into skeleton blocks */
+
+    function skeleton(el) {
+
+        if (!visible(el)) return;
+
+        const fontSize =
+            parseFloat(getComputedStyle(el).fontSize) || 16;
+
+        const walker = document.createTreeWalker(
+            el,
+            NodeFilter.SHOW_TEXT
+        );
+
+        const range = document.createRange();
+
+        let node;
+
+        while ((node = walker.nextNode())) {
+
+            if (!node.textContent.trim()) continue;
+
+            range.selectNodeContents(node);
+
+            Array.from(range.getClientRects()).forEach(r => {
+
+                if (!r.width || !r.height) return;
+
+                const h = Math.max(
+                    3,
+                    Math.min(r.height * 0.65, fontSize * 0.65)
+                );
+
+                ctx.fillStyle =
+                    fontSize > 30 ? "#999999" : "#666666";
+
+                ctx.fillRect(
+                    r.left,
+                    r.top + (r.height - h) / 2,
+                    r.width,
+                    h
+                );
+
+            });
+
+        }
+
+    }
+
+    /* Render the entire visible homepage */
+
+    function draw() {
+
+        if (!active) return;
+
+        const width = layer.clientWidth;
+        const height = layer.clientHeight;
+
+        const dpr = Math.min(
+            window.devicePixelRatio || 1, 2
+        );
+
+        if (
+            canvas.width !== Math.round(width * dpr) ||
+            canvas.height !== Math.round(height * dpr)
+        ) {
+
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+
+        }
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        ctx.fillStyle = "#202020";
+        ctx.fillRect(0, 0, width, height);
+
+        /* Responsive layout grid */
+
+        const columns = width < 760 ? 4 : 12;
+        const margin = width * 0.05;
+        const columnWidth =
+            (width - margin * 2) / columns;
+
+        ctx.strokeStyle = "#383838";
+        ctx.lineWidth = 1;
+
+        for (let i = 0; i <= columns; i++) {
+
+            const x = margin + i * columnWidth;
+
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, height);
+            ctx.stroke();
+
+        }
+
+        /* Section boundaries */
+
+        document.querySelectorAll(
+            "body > nav, body > main, " +
+            "body > section, body > footer"
+        ).forEach(el => {
+
+            const label =
+                el.id || el.classList[0] || el.tagName;
+
+            outline(el, label.toUpperCase());
+
+        });
+
+        /* Component boundaries */
+
+        document.querySelectorAll(
+            ".hero-copy, .about-content, .about-text, " +
+            ".project-card, .skill-row, .tool-item, " +
+            ".contact-content, .nav-links, .type-playground"
+        ).forEach(el => outline(el));
+
+        /* Text blocks */
+
+        document.querySelectorAll(
+            "h1, h2, h3, h4, p, .skill-details, " +
+            ".skill-number, .hero-footer span, " +
+            ".nav-links a, .logo, .social-links a"
+        ).forEach(el => {
+
+            if (el.closest(
+                "#bp-slider-box, .project-image, " +
+                ".hero-portrait, .contact-portrait"
+            )) return;
+
+            skeleton(el);
+
+        });
+
+        /* Portraits and project images */
+
+        const mediaSelector =
+            ".hero-portrait, .contact-portrait, " +
+            ".project-image, .tool-logo-wrap, " +
+            ".trace-card-image";
+
+        document.querySelectorAll(
+            mediaSelector
+        ).forEach(el => {
+
+            if (el.parentElement.closest(mediaSelector)) {
+                return;
+            }
+
+            let label = "[ PROJECT IMAGE ]";
+
+            if (el.matches(
+                ".hero-portrait, .contact-portrait"
+            )) {
+                label = "[ PORTRAIT ]";
+            }
+
+            if (el.closest(".tool-item")) {
+                label = "[ ICON ]";
+            }
+
+            placeholder(el, label);
+
+        });
+
+        /* Remaining images */
+
+        document.querySelectorAll("img").forEach(el => {
+
+            if (el.closest(
+                mediaSelector + ", .custom-cursor"
+            )) return;
+
+            placeholder(el, "[ IMAGE ]");
+
+        });
+
+        /* Interactive UI components */
+
+        document.querySelectorAll(
+            ".hero-waveform, .type-toggle, " +
+            ".type-fonts button, .type-reset"
+        ).forEach(el => {
+
+            outline(el);
+            skeleton(el);
+
+        });
+
+        frame = requestAnimationFrame(draw);
+
+    }
+
+    /* Slider interaction */
+
+    function update() {
+
+        const value = Number(slider.value);
+        const reveal = 100 - value;
+
+        slider.setAttribute(
+            "aria-valuetext",
+            value + "% final design"
+        );
+
+        wireLabel.classList.toggle(
+            "active", value < 100
+        );
+
+        finalLabel.classList.toggle(
+            "active", value > 0
+        );
+
+        slider.style.background =
+            `linear-gradient(
+                to right,
+                #666666 0%,
+                #666666 ${value}%,
+                #FFEB00 ${value}%,
+                #FFEB00 100%
+            )`;
+
+        /* Fully finished website */
+
+        if (value === 100) {
+
+            active = false;
+
+            cancelAnimationFrame(frame);
+
+            layer.hidden = true;
+            divider.hidden = true;
+
+            return;
+
+        }
+
+        /* Reveal the wireframe */
+
+        layer.hidden = false;
+
+        layer.style.clipPath =
+            `inset(0 ${value}% 0 0)`;
+
+        divider.hidden = value === 0;
+
+        divider.style.left = reveal + "%";
+
+        if (!active) {
+
+            active = true;
+            draw();
+
+        }
+
+    }
+
+    slider.addEventListener("input", update);
+
+    /* Escape restores the original design */
+
+    document.addEventListener("keydown", e => {
+
+        if (e.key === "Escape" && active) {
+
+            slider.value = 100;
+            update();
+
+        }
+
+    });
+
+    /* Always start with final design */
+
+    slider.value = 100;
+    update();
+
+})();
+
+</script>
 </body>
 </html>
 
