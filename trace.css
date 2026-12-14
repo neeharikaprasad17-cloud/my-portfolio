@@ -6631,3 +6631,18 @@ svg {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+/* Match Target Audience banner with other section banners */
+
+.trace-page .trace-audience-label {
+    display: inline-block;
+    width: fit-content;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    padding: 8px 18px !important;
+    border: 1.5px solid #E9719E !important;
+    border-radius: 40px !important;
+    color: #E9719E;
+    line-height: normal;
+    letter-spacing: 0;
+    margin: 0 0 28px !important;
+}
