@@ -283,6 +283,109 @@ body.doodle-active #doodle-hint {
 }
 
 </style>
+<style>
+
+/* INTERACTIVE PORTRAIT */
+
+.hero-portrait {
+    position: relative;
+    cursor: pointer;
+}
+
+.portrait-doodles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.hero-portrait.playful .portrait-doodles {
+    opacity: 1;
+}
+
+/* Hand-drawn animation */
+
+.portrait-doodles path {
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+}
+
+.hero-portrait.playful .portrait-doodles path {
+    animation: sketchReveal 1.5s ease forwards;
+}
+
+@keyframes sketchReveal {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.portrait-doodles text {
+    opacity: 0;
+}
+
+.hero-portrait.playful .portrait-doodles text {
+    animation: doodleAppear 0.6s 0.5s forwards;
+}
+
+@keyframes doodleAppear {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Clickable hint */
+
+.portrait-play-hint {
+    position: absolute;
+    bottom: -30px;
+    right: 0;
+    background: transparent;
+    border: none;
+    color: #FFEB00;
+    font-family: "Comic Sans MS", cursive;
+    font-size: 15px;
+    transform: rotate(-5deg);
+    z-index: 11;
+    padding: 5px;
+    transition: transform 0.3s ease;
+}
+
+.portrait-play-hint:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 760px) {
+    .portrait-play-hint {
+        font-size: 12px;
+        bottom: -24px;
+    }
+
+    .portrait-doodles {
+        overflow: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-portrait.playful .portrait-doodles path {
+        animation: none;
+        stroke-dashoffset: 0;
+    }
+
+    .hero-portrait.playful .portrait-doodles text {
+        animation: none;
+        opacity: 1;
+    }
+}
+
+</style>
 </head>
 <!-- CREATIVE PLAYGROUND -->
 
@@ -576,6 +679,152 @@ body.doodle-active #doodle-hint {
         effect.innerHTML = effects[project];
 
         image.appendChild(effect);
+
+    });
+
+})();
+
+</script>
+<script>
+
+(() => {
+
+    const portrait = document.querySelector(".hero-portrait");
+
+    if (!portrait) return;
+
+    /* Create handwritten doodles */
+
+    const doodles = document.createElement("div");
+
+    doodles.className = "portrait-doodles";
+    doodles.setAttribute("aria-hidden", "true");
+
+    doodles.innerHTML = `
+
+    <svg viewBox="0 0 300 400"
+         preserveAspectRatio="none"
+         width="100%"
+         height="100%"
+         style="overflow:visible">
+
+        <g fill="none"
+           stroke="#FFEB00"
+           stroke-width="2.5"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+            <!-- Hand-drawn star -->
+
+            <path d="
+                M25 45
+                L31 61 L48 63
+                L35 74 L39 91
+                L25 81 L11 91
+                L15 74 L2 63
+                L19 61 Z
+            "/>
+
+            <!-- Small sparkle -->
+
+            <path d="
+                M260 30 L260 65
+                M243 47 L277 47
+                M249 36 L271 58
+                M271 36 L249 58
+            "/>
+
+            <!-- Heart -->
+
+            <path d="
+                M260 240
+                C235 215 220 245 260 270
+                C300 245 285 215 260 240 Z
+            "/>
+
+            <!-- Curved arrow -->
+
+            <path d="
+                M15 190
+                Q-5 150 50 135
+                M36 127 L50 135 L39 147
+            "/>
+
+            <!-- Decorative lines -->
+
+            <path d="
+                M18 305 L5 290
+                M13 325 L-5 320
+                M270 110 L290 100
+                M278 130 L295 130
+            "/>
+
+            <!-- Handwritten underline -->
+
+            <path d="
+                M65 367
+                Q150 378 240 360
+            "/>
+
+        </g>
+
+        <!-- Handwritten annotations -->
+
+        <g fill="#FFEB00"
+           font-family="Comic Sans MS, cursive"
+           font-size="15">
+
+            <text x="5" y="210"
+                  transform="rotate(-10 5 210)">
+                That's me!
+            </text>
+
+            <text x="150" y="355"
+                  text-anchor="middle"
+                  font-size="21"
+                  transform="rotate(-5 150 355)">
+                Creative chaos.
+            </text>
+
+            <text x="205" y="95"
+                  transform="rotate(10 205 95)">
+                Stay curious!
+            </text>
+
+        </g>
+
+    </svg>
+
+    `;
+
+    portrait.appendChild(doodles);
+
+    /* Add clickable hint */
+
+    const hint = document.createElement("button");
+
+    hint.type = "button";
+    hint.className = "portrait-play-hint";
+    hint.textContent = "Psst... click me! ↗";
+    hint.setAttribute("aria-pressed", "false");
+
+    portrait.appendChild(hint);
+
+    /* Toggle playful portrait */
+
+    portrait.addEventListener("click", () => {
+
+        if (document.body.classList.contains("doodle-active")) {
+            return;
+        }
+
+        const active = portrait.classList.toggle("playful");
+
+        hint.setAttribute("aria-pressed", String(active));
+
+        hint.textContent = active
+            ? "Okay, back to business ↗"
+            : "Psst... click me! ↗";
 
     });
 
