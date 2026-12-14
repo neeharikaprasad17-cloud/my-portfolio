@@ -14178,5 +14178,198 @@ iframe {
         transition-duration: 0.01ms !important;
     }
 }
+/* =========================================
+   RESPONSIVE DESIGN — HOMEPAGE
+   ========================================= */
 
+html {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img,
+picture,
+video,
+canvas,
+iframe,
+svg {
+    max-width: 100%;
+}
+
+img,
+video {
+    height: auto;
+}
+
+[class*="grid"],
+[class*="Grid"],
+[class*="layout"],
+[class*="Layout"] {
+    min-width: 0;
+}
+
+[class*="grid"] > *,
+[class*="Grid"] > *,
+[class*="layout"] > *,
+[class*="Layout"] > * {
+    min-width: 0;
+}
+
+/* Smaller laptops */
+@media (max-width: 1100px) {
+    .hero-layout {
+        gap: clamp(24px, 4vw, 56px);
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Tablets */
+@media (max-width: 760px) {
+    .navbar {
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 12px 18px;
+    }
+
+    .hero-layout,
+    .about-content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-layout {
+        align-items: center;
+    }
+
+    .hero-copy,
+    .hero-portrait {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.6rem, 9vw, 4.5rem);
+        line-height: 1.04;
+    }
+
+    .hero-waveform {
+        max-width: 100%;
+    }
+
+    .project-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-card,
+    .trace-project-card {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .project-image,
+    .trace-card-image,
+    .mingo-image,
+    .epoch-image {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .skill-row {
+        flex-wrap: wrap;
+    }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+    .navbar {
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        justify-content: flex-start;
+        gap: 8px 12px;
+    }
+
+    .nav-links a {
+        font-size: clamp(10px, 3vw, 13px);
+    }
+
+    .hero h1 {
+        font-size: clamp(2.25rem, 11vw, 3.4rem);
+    }
+
+    .projects,
+    .about,
+    .hero {
+        max-width: 100%;
+    }
+}
+
+/* =========================================
+   EPOCH AND MINGO PROJECT PAGES
+   ========================================= */
+
+@media (max-width: 900px) {
+    .epoch-page .epoch-hero,
+    .mingo-page .project-detail-header,
+    .mingo-page .mingo-concept-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .epoch-page .epoch-hero-content,
+    .epoch-page .epoch-hero-visual,
+    .mingo-page .project-detail-image,
+    .mingo-page .project-info {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .epoch-page [class*="grid"],
+    .mingo-page [class*="grid"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .epoch-page .epoch-hero,
+    .epoch-page .epoch-about-content,
+    .mingo-page .project-detail-header,
+    .mingo-page .mingo-concept-layout,
+    .mingo-page [class*="grid"] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .epoch-page .epoch-hero-actions,
+    .mingo-page .ideation-controls {
+        flex-wrap: wrap;
+    }
+
+    .epoch-page .epoch-cover-frame,
+    .mingo-page img {
+        max-width: 100%;
+    }
+}
 

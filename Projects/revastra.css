@@ -3363,3 +3363,84 @@ body.revastra-page,
 body.revastra-page * {
     cursor: none !important;
 }
+/* =========================================
+   REVASTRA — RESPONSIVE DESIGN
+   ========================================= */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img,
+video,
+iframe,
+svg {
+    max-width: 100%;
+}
+
+img,
+video {
+    height: auto;
+}
+
+/* Tablets and smaller laptops */
+@media (max-width: 1050px) {
+    .revastra-page .rev-hero,
+    .revastra-page [class*="layout"] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .revastra-page [class*="grid"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Phones */
+@media (max-width: 650px) {
+    .revastra-page section {
+        min-width: 0;
+    }
+
+    .revastra-page [class*="grid"] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .revastra-page .rev-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .revastra-page .rev-hero-content,
+    .revastra-page .rev-hero-visual {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .revastra-page .rev-wireframe-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .revastra-page [class*="browser"],
+    .revastra-page [class*="window"],
+    .revastra-page [class*="screen"] {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .revastra-page img {
+        width: auto;
+        max-width: 100%;
+    }
+
+    .revastra-page h1 {
+        font-size: clamp(2.2rem, 10vw, 3.8rem);
+    }
+}

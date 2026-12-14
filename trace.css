@@ -6539,3 +6539,95 @@ body.trace-page .trace-design-system-intro > p {
     border-color: #301923;
     color: #FFFFFF;
 }
+/* =========================================
+   TRACE — RESPONSIVE DESIGN
+   ========================================= */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img,
+video,
+iframe,
+svg {
+    max-width: 100%;
+    height: auto;
+}
+
+[class*="grid"] > *,
+[class*="layout"] > * {
+    min-width: 0;
+}
+
+/* Smaller laptops and tablets */
+@media (max-width: 1000px) {
+    body.trace-page .trace-section,
+    .trace-page .trace-section {
+        min-width: 0;
+    }
+
+    .trace-page [class*="grid"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .trace-page [class*="layout"] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Phones and smaller tablets */
+@media (max-width: 700px) {
+    .trace-page .trace-section {
+        padding-left: clamp(18px, 5vw, 36px);
+        padding-right: clamp(18px, 5vw, 36px);
+    }
+
+    .trace-page [class*="grid"] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .trace-page [class*="card"],
+    .trace-page [class*="item"],
+    .trace-page [class*="box"] {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .trace-page [class*="arrow"] {
+        max-width: 100%;
+    }
+
+    .trace-page h1 {
+        font-size: clamp(2.3rem, 9vw, 4rem);
+    }
+
+    .trace-page h2 {
+        font-size: clamp(1.8rem, 7vw, 3rem);
+    }
+
+    .trace-page p,
+    .trace-page li {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 430px) {
+    .trace-page .trace-section {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .trace-page [class*="gallery"] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
