@@ -2532,6 +2532,45 @@ bottom: 24px;
 })();
 
 </script>
+<style>
+
+#bp-slider-box {
+    transition: bottom 0.3s ease, opacity 0.3s ease;
+}
+
+#bp-slider-box.footer-visible {
+    bottom: 100px;
+}
+
+</style>
+
+<script>
+
+(() => {
+
+    const footer = document.querySelector("footer");
+    const slider = document.querySelector("#bp-slider-box");
+
+    if (!footer || !slider) return;
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            slider.classList.toggle(
+                "footer-visible",
+                entry.isIntersecting
+            );
+
+        });
+
+    }, { threshold: 0 });
+
+    observer.observe(footer);
+
+})();
+
+</script>
 </body>
 </html>
 
