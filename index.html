@@ -2610,11 +2610,12 @@ bottom: 24px;
             if (entry.isIntersecting) {
 
                 heart.classList.add("heartbeat");
+heart.textContent = "♥";
 
-                setTimeout(() => {
-                    heart.classList.remove("heartbeat");
-                }, 1600);
-
+setTimeout(() => {
+    heart.classList.remove("heartbeat");
+    heart.textContent = "♡";
+}, 1600);
                 observer.disconnect();
 
             }
