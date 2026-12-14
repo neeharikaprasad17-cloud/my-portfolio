@@ -14552,6 +14552,101 @@ video {
         margin-top: 35px !important;
     }
 }
+/* =========================================
+   MINGO — PHYSICAL PROTOTYPES
+   ========================================= */
 
+.mingo-page .mingo-physical-section {
+    padding: 80px 7%;
+    background: #F9D449;
+    color: #233C70;
+}
 
+.mingo-page .mingo-physical-section .section-label {
+    color: #233C70;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
 
+.mingo-page .mingo-physical-section h2 {
+    font-size: clamp(36px, 5vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    color: #233C70;
+    margin: 0 0 20px;
+}
+
+.mingo-physical-intro {
+    max-width: 650px;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+/* PHOTO GALLERY */
+
+.mingo-physical-gallery {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.mingo-physical-item {
+    margin: 0;
+    min-width: 0;
+}
+
+.mingo-page .mingo-physical-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 14px;
+    transition: transform 0.3s ease;
+}
+
+.mingo-physical-item figcaption {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-top: 15px;
+    color: #233C70;
+}
+
+.mingo-physical-closing {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 35px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 760px) {
+
+    .mingo-page .mingo-physical-section {
+        padding: 50px 6%;
+    }
+
+    .mingo-physical-gallery {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .mingo-page .mingo-physical-item img {
+        aspect-ratio: auto;
+        height: auto;
+    }
+
+    .mingo-physical-intro {
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .mingo-physical-closing {
+        font-size: 13px;
+    }
+}
