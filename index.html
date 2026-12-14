@@ -1292,6 +1292,427 @@ body.doodle-active #doodle-hint {
 })();
 
 </script>
+<!-- TYPOGRAPHY PLAYGROUND -->
+
+<style>
+
+.type-playground {
+    margin-top: 22px;
+    width: 100%;
+    max-width: 450px;
+    min-width: 0;
+}
+
+.type-toggle {
+    background: transparent;
+    color: #FFEB00;
+    border: 1px solid #FFEB00;
+    border-radius: 30px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.type-toggle:hover {
+    background: #FFEB00;
+    color: #080808;
+}
+
+.type-panel[hidden] {
+    display: none !important;
+}
+
+.type-panel {
+    margin-top: 16px;
+    padding: 22px;
+    background: #111111;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    animation: typeReveal 0.4s ease;
+}
+
+@keyframes typeReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.type-caption {
+    color: #FFEB00 !important;
+    font-family: 'Rock Salt', cursive;
+    font-size: 11px !important;
+    margin-bottom: 22px;
+}
+
+.type-fonts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.type-fonts button,
+.type-reset {
+    background: transparent;
+    color: #FFFFFF;
+    border: 1px solid #444444;
+    border-radius: 30px;
+    padding: 8px 13px;
+    font-family: inherit;
+    font-size: 11px;
+    transition: 0.25s ease;
+}
+
+.type-fonts button.active,
+.type-fonts button:hover,
+.type-reset:hover {
+    background: #FFEB00;
+    border-color: #FFEB00;
+    color: #080808;
+}
+
+.type-control {
+    margin-bottom: 22px;
+}
+
+.type-control label {
+    display: flex;
+    justify-content: space-between;
+    color: #FFFFFF;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.type-control output {
+    color: #FFEB00;
+}
+
+.type-control input {
+    width: 100%;
+    accent-color: #FFEB00;
+    cursor: pointer !important;
+}
+
+.type-note {
+    color: #888888 !important;
+    font-size: 11px !important;
+    font-style: italic;
+    margin-top: 16px;
+}
+
+@media (max-width: 760px) {
+    .type-panel {
+        padding: 15px;
+    }
+
+    .type-fonts button {
+        padding: 8px 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .type-panel {
+        animation: none;
+    }
+}
+
+</style>
+
+<script>
+
+(() => {
+
+    const heading = document.querySelector(
+        ".about-content h2"
+    );
+
+    if (!heading) return;
+
+    if (document.querySelector(".type-playground")) return;
+
+    const elements = [
+        heading,
+        ...heading.querySelectorAll("span")
+    ];
+
+    /* Save original typography */
+
+    const originalStyles = elements.map(el =>
+        el.getAttribute("style")
+    );
+
+    const computed = getComputedStyle(heading);
+
+    const originalFont = computed.fontFamily;
+
+    const originalWeight =
+        parseInt(computed.fontWeight) || 700;
+
+    const originalSpacing =
+        parseFloat(computed.letterSpacing) || 0;
+
+    /* Create controls */
+
+    const playground = document.createElement("div");
+
+    playground.className = "type-playground";
+
+    playground.innerHTML = `
+
+        <button type="button"
+                class="type-toggle"
+                aria-expanded="false">
+            ✳ PLAY WITH TYPE
+        </button>
+
+        <div class="type-panel" hidden>
+
+            <p class="type-caption">
+                go on, mess with my type.
+            </p>
+
+            <div class="type-fonts">
+
+                <button type="button"
+                        data-font="original"
+                        class="active">
+                    ORIGINAL
+                </button>
+
+                <button type="button"
+                        data-font="serif">
+                    SERIF
+                </button>
+
+                <button type="button"
+                        data-font="mono">
+                    MONO
+                </button>
+
+                <button type="button"
+                        data-font="playful">
+                    PLAYFUL
+                </button>
+
+            </div>
+
+            <div class="type-control">
+
+                <label for="play-weight">
+                    FONT WEIGHT
+                    <output id="play-weight-value">
+                        ${originalWeight}
+                    </output>
+                </label>
+
+                <input type="range"
+                       id="play-weight"
+                       min="300"
+                       max="${Math.max(700, originalWeight)}"
+                       step="100"
+                       value="${originalWeight}">
+
+            </div>
+
+            <div class="type-control">
+
+                <label for="play-spacing">
+                    LETTER SPACING
+                    <output id="play-spacing-value">
+                        ${originalSpacing.toFixed(1)}px
+                    </output>
+                </label>
+
+                <input type="range"
+                       id="play-spacing"
+                       min="${Math.min(-6, originalSpacing)}"
+                       max="${Math.max(4, originalSpacing)}"
+                       step="0.1"
+                       value="${originalSpacing}">
+
+            </div>
+
+            <button type="button" class="type-reset">
+                ↺ UNDO THE CHAOS
+            </button>
+
+            <p class="type-note">
+                Same words. Different personalities.
+            </p>
+
+        </div>
+
+    `;
+
+    /* Keep heading and controls in the same column */
+
+    const wrapper = document.createElement("div");
+
+    wrapper.style.minWidth = "0";
+
+    heading.parentNode.insertBefore(wrapper, heading);
+
+    wrapper.appendChild(heading);
+    wrapper.appendChild(playground);
+
+    const toggle = playground.querySelector(".type-toggle");
+    const panel = playground.querySelector(".type-panel");
+
+    const weight = playground.querySelector("#play-weight");
+    const spacing = playground.querySelector("#play-spacing");
+
+    const weightValue = playground.querySelector(
+        "#play-weight-value"
+    );
+
+    const spacingValue = playground.querySelector(
+        "#play-spacing-value"
+    );
+
+    const fontButtons = playground.querySelectorAll(
+        "[data-font]"
+    );
+
+    /* Open and close controls */
+
+    toggle.addEventListener("click", () => {
+
+        panel.hidden = !panel.hidden;
+
+        toggle.setAttribute(
+            "aria-expanded",
+            String(!panel.hidden)
+        );
+
+        toggle.textContent = panel.hidden
+            ? "✳ PLAY WITH TYPE"
+            : "✕ CLOSE PLAYGROUND";
+
+    });
+
+    /* Font choices */
+
+    const fonts = {
+        original: originalFont,
+        serif: "Georgia, serif",
+        mono: "'Courier New', monospace",
+        playful: "'Comic Sans MS', cursive"
+    };
+
+    fontButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            fontButtons.forEach(btn => {
+                btn.classList.remove("active");
+                btn.setAttribute("aria-pressed", "false");
+            });
+
+            button.classList.add("active");
+            button.setAttribute("aria-pressed", "true");
+
+            elements.forEach(el => {
+
+                el.style.setProperty(
+                    "font-family",
+                    fonts[button.dataset.font],
+                    "important"
+                );
+
+            });
+
+        });
+
+    });
+
+    /* Font weight */
+
+    weight.addEventListener("input", () => {
+
+        elements.forEach(el => {
+
+            el.style.setProperty(
+                "font-weight",
+                weight.value,
+                "important"
+            );
+
+        });
+
+        weightValue.textContent = weight.value;
+
+    });
+
+    /* Letter spacing */
+
+    spacing.addEventListener("input", () => {
+
+        elements.forEach(el => {
+
+            el.style.setProperty(
+                "letter-spacing",
+                spacing.value + "px",
+                "important"
+            );
+
+        });
+
+        spacingValue.textContent = spacing.value + "px";
+
+    });
+
+    /* Undo the chaos */
+
+    playground.querySelector(".type-reset")
+        .addEventListener("click", () => {
+
+            elements.forEach((el, index) => {
+
+                if (originalStyles[index] === null) {
+                    el.removeAttribute("style");
+                } else {
+                    el.setAttribute(
+                        "style",
+                        originalStyles[index]
+                    );
+                }
+
+            });
+
+            weight.value = originalWeight;
+            spacing.value = originalSpacing;
+
+            weightValue.textContent = originalWeight;
+
+            spacingValue.textContent =
+                originalSpacing.toFixed(1) + "px";
+
+            fontButtons.forEach(btn => {
+
+                const active =
+                    btn.dataset.font === "original";
+
+                btn.classList.toggle("active", active);
+
+                btn.setAttribute(
+                    "aria-pressed", String(active)
+                );
+
+            });
+
+        });
+
+})();
+
+</script>
 </body>
 </html>
 
