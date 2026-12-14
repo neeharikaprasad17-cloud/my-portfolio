@@ -2571,6 +2571,63 @@ bottom: 24px;
 })();
 
 </script>
+<style>
+
+.love-button.heartbeat {
+    animation: gentleHeartbeat 1.6s ease-in-out;
+}
+
+@keyframes gentleHeartbeat {
+    0%, 25%, 50%, 75%, 100% {
+        transform: scale(1);
+    }
+
+    12.5%, 62.5% {
+        transform: scale(1.25);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .love-button.heartbeat {
+        animation: none;
+    }
+}
+
+</style>
+
+<script>
+
+(() => {
+
+    const heart = document.querySelector(".love-button");
+
+    if (!heart) return;
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                heart.classList.add("heartbeat");
+
+                setTimeout(() => {
+                    heart.classList.remove("heartbeat");
+                }, 1600);
+
+                observer.disconnect();
+
+            }
+
+        });
+
+    }, { threshold: 0.5 });
+
+    observer.observe(heart);
+
+})();
+
+</script>
 </body>
 </html>
 
