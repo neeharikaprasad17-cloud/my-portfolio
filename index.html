@@ -2371,6 +2371,167 @@ bottom: 24px;
 }
 
 </style>
+<!-- FOOTER LOVE INTERACTION -->
+
+<style>
+
+.footer-love {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.love-button {
+    background: transparent;
+    border: none;
+    color: #FFEB00;
+    font-size: 22px;
+    padding: 5px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.love-button:hover {
+    transform: scale(1.2);
+}
+
+.love-button:active {
+    transform: scale(0.85);
+}
+
+.love-button:focus-visible {
+    outline: 1px solid #FFEB00;
+    border-radius: 4px;
+}
+
+.love-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    color: #FFEB00;
+    animation: floatLove 1.6s ease-out forwards;
+}
+
+@keyframes floatLove {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(var(--drift), var(--rise))
+            rotate(var(--rotation))
+            scale(1.2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .love-particle {
+        animation: none;
+        display: none;
+    }
+
+    .love-button {
+        transition: none;
+    }
+}
+
+</style>
+
+<script>
+
+(() => {
+
+    const footerText = Array.from(
+        document.querySelectorAll("footer p")
+    ).find(el =>
+        el.textContent.toLowerCase().includes("made with love")
+    );
+
+    if (!footerText) return;
+    if (footerText.querySelector(".love-button")) return;
+
+    footerText.classList.add("footer-love");
+
+    const heart = document.createElement("button");
+
+    heart.className = "love-button";
+    heart.type = "button";
+    heart.textContent = "♡";
+    heart.setAttribute("aria-label", "Send a little love");
+    heart.title = "Leave a little love";
+
+    footerText.appendChild(heart);
+
+    let resetTimer;
+
+    heart.addEventListener("click", () => {
+
+        const rect = heart.getBoundingClientRect();
+
+        heart.textContent = "♥";
+
+        clearTimeout(resetTimer);
+
+        resetTimer = setTimeout(() => {
+            heart.textContent = "♡";
+        }, 700);
+
+        if (window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches) return;
+
+        for (let i = 0; i < 7; i++) {
+
+            const particle = document.createElement("span");
+
+            particle.className = "love-particle";
+            particle.textContent =
+                Math.random() > 0.5 ? "♡" : "♥";
+
+            particle.setAttribute("aria-hidden", "true");
+
+            particle.style.left =
+                rect.left + rect.width / 2 + "px";
+
+            particle.style.top =
+                rect.top + rect.height / 2 + "px";
+
+            particle.style.fontSize =
+                10 + Math.random() * 16 + "px";
+
+            particle.style.setProperty(
+                "--drift",
+                (Math.random() - 0.5) * 140 + "px"
+            );
+
+            particle.style.setProperty(
+                "--rise",
+                -(60 + Math.random() * 130) + "px"
+            );
+
+            particle.style.setProperty(
+                "--rotation",
+                (Math.random() - 0.5) * 100 + "deg"
+            );
+
+            document.body.appendChild(particle);
+
+            setTimeout(() => particle.remove(), 1700);
+
+        }
+
+    });
+
+})();
+
+</script>
 </body>
 </html>
 
