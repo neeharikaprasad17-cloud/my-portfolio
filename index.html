@@ -284,6 +284,263 @@ body.doodle-active #doodle-hint {
 
 </style>
 </head>
+<script>
+
+(() => {
+
+    /* =================================
+       DOODLE MODE
+       ================================= */
+
+    const canvas = document.getElementById("doodle-canvas");
+    const ctx = canvas.getContext("2d");
+
+    const toggle = document.getElementById("doodle-toggle");
+    const clear = document.getElementById("doodle-clear");
+
+    let enabled = false;
+    let drawing = false;
+
+    function resizeCanvas() {
+
+        const ratio = window.devicePixelRatio || 1;
+
+        canvas.width = window.innerWidth * ratio;
+        canvas.height = window.innerHeight * ratio;
+
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        ctx.strokeStyle = "#FFEB00";
+        ctx.lineWidth = 3;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+    }
+
+    resizeCanvas();
+
+    window.addEventListener("resize", resizeCanvas);
+
+    function setDoodleMode(value) {
+
+        enabled = value;
+        drawing = false;
+
+        document.body.classList.toggle(
+            "doodle-active", enabled
+        );
+
+        toggle.classList.toggle("active", enabled);
+
+        toggle.setAttribute("aria-pressed", enabled);
+
+        toggle.textContent = enabled
+            ? "✕ EXIT DOODLE"
+            : "✎ DOODLE";
+
+        clear.hidden = !enabled;
+
+        if (!enabled) {
+            ctx.clearRect(
+                0, 0,
+                window.innerWidth,
+                window.innerHeight
+            );
+        }
+
+    }
+
+    toggle.addEventListener("click", () => {
+        setDoodleMode(!enabled);
+    });
+
+    clear.addEventListener("click", () => {
+
+        ctx.clearRect(
+            0, 0,
+            window.innerWidth,
+            window.innerHeight
+        );
+
+    });
+
+    canvas.addEventListener("pointerdown", e => {
+
+        if (!enabled) return;
+
+        drawing = true;
+
+        canvas.setPointerCapture(e.pointerId);
+
+        ctx.beginPath();
+        ctx.moveTo(e.clientX, e.clientY);
+
+    });
+
+    canvas.addEventListener("pointermove", e => {
+
+        if (!drawing || !enabled) return;
+
+        ctx.lineTo(e.clientX, e.clientY);
+        ctx.stroke();
+
+    });
+
+    canvas.addEventListener("pointerup", () => {
+        drawing = false;
+    });
+
+    canvas.addEventListener("pointercancel", () => {
+        drawing = false;
+    });
+
+    document.addEventListener("keydown", e => {
+
+        if (e.key === "Escape" && enabled) {
+            setDoodleMode(false);
+        }
+
+    });
+
+    /* =================================
+       HIDDEN EASTER EGG
+       ================================= */
+
+    const logo = document.querySelector(".navbar .logo");
+
+    const secret = document.getElementById(
+        "curiosity-secret"
+    );
+
+    let clicks = 0;
+    let resetTimer;
+
+    if (logo) {
+
+        logo.title = "Curiosity is a good thing...";
+
+        logo.addEventListener("click", e => {
+
+            clicks++;
+
+            clearTimeout(resetTimer);
+
+            resetTimer = setTimeout(() => {
+                clicks = 0;
+            }, 1200);
+
+            if (clicks === 3) {
+
+                e.preventDefault();
+
+                clicks = 0;
+
+                setDoodleMode(false);
+
+                secret.showModal();
+
+            }
+
+        });
+
+    }
+
+    document.getElementById("secret-close")
+        .addEventListener("click", () => {
+
+            secret.close();
+
+        });
+
+    /* =================================
+       PROJECT-SPECIFIC ANIMATIONS
+       ================================= */
+
+    const effects = {
+
+        trace: `
+            <svg class="play-trace"
+                 viewBox="0 0 400 250">
+
+                <path
+                    d="M25 190 C90 20 170 230 230 100
+                       S330 20 375 60"
+                    fill="none"
+                    stroke="#FFEB00"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                />
+
+                <circle cx="25" cy="190"
+                        r="5" fill="#FFEB00"/>
+
+                <circle cx="375" cy="60"
+                        r="5" fill="#FFEB00"/>
+
+            </svg>
+        `,
+
+        mingo: `
+            <span class="play-dice">⚄</span>
+        `,
+
+        epoch: `
+            <div class="play-page"></div>
+        `,
+
+        johnsons: `
+            <span class="play-sparkle"
+                  style="top:15%;right:15%">✧</span>
+
+            <span class="play-sparkle"
+                  style="top:30%;right:8%;
+                         font-size:20px">✦</span>
+
+            <span class="play-sparkle"
+                  style="bottom:15%;left:12%">✧</span>
+        `,
+
+        revastra: `
+            <span class="play-exchange">⇄</span>
+        `
+
+    };
+
+    document.querySelectorAll(
+        ".project-grid .project-image"
+    ).forEach(image => {
+
+        const link = image.closest("a")
+            || image.querySelector("a")
+            || image.closest(".project-card")
+                    ?.querySelector("a");
+
+        if (!link) return;
+
+        const href = (
+            link.getAttribute("href") || ""
+        ).toLowerCase();
+
+        const project = Object.keys(effects)
+            .find(name => href.includes(name));
+
+        if (!project) return;
+
+        const effect = document.createElement("div");
+
+        effect.className = "play-project-effect";
+
+        effect.setAttribute("aria-hidden", "true");
+
+        effect.innerHTML = effects[project];
+
+        image.appendChild(effect);
+
+    });
+
+})();
+
+</script>
 <body>
 
 <nav class="navbar">
