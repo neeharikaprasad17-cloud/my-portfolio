@@ -2291,8 +2291,9 @@ body.doodle-active #doodle-hint {
 <style>
 
 #bp-slider-box {
-    left: 24px;
-    bottom: 24px;
+    left: auto;
+right: 24px;
+bottom: 24px;
     transform: none;
     width: auto;
     display: flex;
@@ -2354,9 +2355,19 @@ body.doodle-active #doodle-hint {
 
 @media (max-width: 760px) {
     #bp-slider-box {
-        left: 10px;
+        left: auto;
+        right: 10px;
         bottom: 15px;
     }
+}
+
+</style>
+<style>
+
+#creative-tools,
+#doodle-canvas,
+#doodle-hint {
+    display: none !important;
 }
 
 </style>
