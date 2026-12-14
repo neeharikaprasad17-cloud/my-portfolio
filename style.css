@@ -14373,3 +14373,91 @@ video {
     }
 }
 
+/* ==========================================
+   FIX: HOMEPAGE HERO OVERLAPPING
+   ========================================== */
+
+/* Smaller laptops and tablets */
+@media screen and (max-width: 1024px) {
+
+    .hero {
+        min-height: auto !important;
+        padding: 60px 0 45px !important;
+    }
+
+    .hero-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 40px !important;
+        width: 100% !important;
+    }
+
+    .hero-copy {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .hero h1 {
+        width: 100% !important;
+        max-width: 100% !important;
+        font-size: clamp(42px, 8vw, 76px) !important;
+        line-height: 0.98 !important;
+        letter-spacing: -2px !important;
+        overflow-wrap: normal !important;
+    }
+
+    .hero-portrait {
+        position: relative !important;
+        width: min(100%, 420px) !important;
+        max-width: 420px !important;
+        margin: 0 auto !important;
+        align-self: center !important;
+        justify-self: auto !important;
+        flex: none !important;
+        aspect-ratio: 4 / 4.2 !important;
+    }
+
+    .hero-portrait img {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    .hero-footer {
+        position: relative !important;
+        bottom: auto !important;
+        margin-top: 35px !important;
+    }
+}
+
+/* Small phones */
+@media screen and (max-width: 480px) {
+
+    .hero {
+        padding-top: 45px !important;
+    }
+
+    .hero h1 {
+        font-size: clamp(36px, 10vw, 48px) !important;
+        letter-spacing: -1.5px !important;
+    }
+
+    .hero-layout {
+        gap: 30px !important;
+    }
+
+    .hero-portrait {
+        width: 100% !important;
+        max-width: 340px !important;
+    }
+
+    .hero-waveform {
+        max-width: 100% !important;
+        flex-wrap: wrap !important;
+    }
+}
+
+
