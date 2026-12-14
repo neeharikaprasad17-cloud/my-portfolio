@@ -14650,3 +14650,82 @@ video {
         font-size: 13px;
     }
 }
+/* MINGO — COMPACT PHYSICAL PROTOTYPES */
+
+body.mingo-page section.mingo-physical-section {
+    padding: 40px 6% !important;
+}
+
+/* Smaller heading */
+
+.mingo-physical-section h2 {
+    font-size: clamp(28px, 3.5vw, 48px) !important;
+    margin: 0 0 12px !important;
+}
+
+.mingo-physical-section .section-label {
+    margin-bottom: 12px !important;
+}
+
+/* Compact description */
+
+.mingo-physical-intro {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    max-width: 700px;
+    margin-bottom: 24px !important;
+}
+
+/* Smaller, centred gallery */
+
+.mingo-physical-gallery {
+    display: grid !important;
+    grid-template-columns: 4fr 3fr !important;
+    gap: 20px !important;
+    max-width: 900px;
+    margin: 0 auto !important;
+    align-items: start !important;
+}
+
+.mingo-physical-item {
+    margin: 0 !important;
+    min-width: 0;
+}
+
+/* Preserve original image proportions */
+
+body.mingo-page .mingo-physical-item img {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    border-radius: 10px !important;
+}
+
+/* Align captions */
+
+.mingo-physical-item figcaption {
+    font-size: 10px !important;
+    margin-top: 10px !important;
+}
+
+.mingo-physical-closing {
+    font-size: 13px !important;
+    margin: 22px 0 0 !important;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 760px) {
+
+    body.mingo-page section.mingo-physical-section {
+        padding: 30px 6% !important;
+    }
+
+    .mingo-physical-gallery {
+        grid-template-columns: minmax(0, 1fr) !important;
+        max-width: 420px;
+        gap: 20px !important;
+    }
+}
