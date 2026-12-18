@@ -2669,6 +2669,28 @@ heart.addEventListener("animationend", e => {
     animation: none !important;
 }
 </style>
+<!-- MINGO RESPONSIVE CARD FIX -->
+<style>
+.project-grid > .project-card:nth-child(2) > a.mingo-image {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 16 / 9 !important;
+    flex: none !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+.project-grid > .project-card:nth-child(2) > a.mingo-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block !important;
+}
+</style>
 </body>
 </html>
 
